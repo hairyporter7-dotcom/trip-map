@@ -78,4 +78,18 @@ $("zin").onclick=()=>zoom(.6);$("zout").onclick=()=>zoom(1.6);$("zall").onclick=
 $("file").onchange=async e=>{await open;let n=0,fail=false;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state});n++}catch(_){fail=true}}e.target.value="";await render();$("msg").textContent=fail?"저장 공간이 부족합니다.":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
 $("back").onclick=()=>{setTimeout(render,100);$("view").classList.remove("on");$("frame").srcdoc=""};
 addEventListener("resize",draw);open.then(render)})();
-</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js");navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}</script></body></html>
+</script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js");navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}</script><style>#inst{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:50;background:#fbbf24;color:#111;border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px #0006}#instHelp{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0f1c38;color:#eaf2ff;border:1px solid #2b4370;border-radius:18px;padding:18px;font-size:15px;line-height:1.8}#instHelp button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:#38bdf8;font-weight:800}#inst[hidden],#instHelp[hidden]{display:none}body:has(#view.on) #inst{display:none}</style>
+<button type="button" id="inst" hidden>📲 홈 화면에 추가</button><div id="instHelp" hidden><div id="instText"></div><button type="button" id="instClose">닫기</button></div>
+<script>(()=>{const b=document.getElementById("inst"),h=document.getElementById("instHelp"),t=document.getElementById("instText"),ua=navigator.userAgent;
+if(!location.protocol.startsWith("http")||matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+let ev=null;b.hidden=false;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
+addEventListener("appinstalled",()=>{b.hidden=true;h.hidden=true});
+document.getElementById("instClose").onclick=()=>h.hidden=true;
+b.onclick=async()=>{if(ev){const p=ev;ev=null;p.prompt();await p.userChoice;return}
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은 앱 안의 브라우저예요.</b><br>"+(ios?"Safari":"Chrome")+"로 이 주소를 다시 열어 주세요.":
+ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
+"<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
+h.hidden=false}})()</script>
+</body></html>
