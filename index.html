@@ -10291,7 +10291,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.18A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.19A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme svg{height:92px;width:auto;display:block;filter:drop-shadow(0 0 1px #dcecff) drop-shadow(0 0 1px #dcecff)}
 #avtop>svg{filter:drop-shadow(0 0 1px #dcecff)}#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
@@ -10436,12 +10436,24 @@ return (hold?"":cross())+hb+bb+lowerFront(a,s)+torsoFront(t[1])+t[3](60)+bo+arms
 
 /* three-quarter view, looking left: same head as the front, features turned */
 const narrow=(x,t)=>`<g transform="translate(${x} 0) scale(.78 1) translate(${-x} 0)">${t}</g>`;
-const hairBack=a=>`<g transform="translate(2 0)">${HAIR[a.g][a.hair][1]()[0]}</g>`;
-function headSide(a){const s=SKIN[a.skin],f=a.g==="f",h=HAIR[a.g][a.hair][1](),k=a.glasses;
-return `<g transform="translate(2 0)">`+ci(91,65,6,s,1.8)+el(60,58,34,32,s,1.8)
+/* hair turned with the head: fringe swept to the face side, the back of the head on the right. [behind, over, ear shows] */
+const PONY=()=>cap("M27 58C23 30 44 19 64 20C88 20 102 40 96 68Q90 76 84 72C85 60 81 50 70 42C56 46 40 48 32 44C30 48 28 52 27 58Z")+shine("M54 26Q68 22 83 31");
+const TURN={
+m:[()=>["",cap("M26 58C22 32 42 19 63 20C88 21 101 42 96 66C93 76 89 80 83 82C86 74 86 64 82 57C78 56 74 59 72 65C68 58 70 50 66 44C54 48 40 49 32 43C29 47 27 52 26 58Z")+shine("M50 27Q66 23 80 31"),1],
+ ()=>["",cap("M26 62C18 32 40 18 64 20C90 21 103 46 95 68C92 76 89 79 83 81C86 71 85 60 80 55C77 56 74 59 72 64C69 58 72 52 72 50C66 42 58 36 48 32C44 43 36 50 28 52C27 55 26 58 26 62Z")+shine("M50 32Q50 25 62 24"),1],
+ ()=>["",curls([[34,43],[42,31],[54,25],[67,24],[79,29],[88,39],[92,52],[90,66],[76,40]]),1],
+ ()=>["",cap("M29 50C28 26 48 12 70 15C95 19 105 44 96 68L84 81C87 70 86 62 82 57C78 56 75 59 72 64C72 48 66 37 52 35C43 35 35 40 29 50Z")+shine("M50 22Q70 17 88 33"),1]],
+f:[()=>[cap("M30 54C28 24 46 17 66 17C88 17 104 28 101 58L104 92Q94 101 82 90H50Q42 96 34 88Z"),cap("M27 60C23 30 42 20 63 21C87 21 101 38 98 66L100 86Q92 92 80 87C76 72 80 54 68 40C58 48 42 50 32 46C30 50 28 54 27 60Z")+shine("M54 27Q70 23 85 34"),0],
+ ()=>[cap("M30 54C28 22 46 16 66 16C88 16 102 26 101 58L108 126Q96 134 86 122H50Q40 132 32 122Z"),cap("M27 62C23 30 44 20 64 20C88 20 102 40 99 70L102 100Q92 104 82 94C77 76 82 54 68 40C56 38 36 46 27 62Z")+shine("M54 26Q70 22 86 34"),0],
+ ()=>[cap("M90 34Q120 40 112 84Q108 102 92 106Q106 78 88 58Z"),PONY()+ci(93,38,5,"#ff6f9c",1.5),1],
+ ()=>[ci(74,17,13,H,1.8),PONY()+ln("M63 20Q75 24 86 26","#ff6f9c",3),1]]};
+const hairBack=a=>TURN[a.g][a.hair]()[0];
+function headSide(a){const s=SKIN[a.skin],f=a.g==="f",[,over,ear]=TURN[a.g][a.hair](),k=a.glasses;
+return el(60,58,34,32,s,1.8)
 +ln("M32 54Q36 51 41 53M53 53Q59 51 64 54",H,2)+narrow(36,eye(36))+eye(58)+(f?ln("M32.5 61L30 58.5M63 61L66.5 58.5",EYE,1.6):"")
-+narrow(30,blush(30))+blush(68)+ln("M45 70Q43 73 46 74","#c98a70",1.3)+ln("M41 78Q47 84 55 78","#9c3142",2.2)+h[1]
-+(k?narrow(36,lens(36,k))+lens(58,k)+ln(`M42 ${EY-3}Q45 ${EY-5} 48 ${EY-3}M68 ${EY-3}L88 ${EY-1}`,bridge(k),1.4):"")+"</g>"}
++narrow(30,blush(30))+blush(68)+ln("M45 70Q43 73 46 74","#c98a70",1.3)+ln("M41 78Q47 84 55 78","#9c3142",2.2)+over
++(ear?ci(78,66,6,s,1.6)+ln("M76 64Q81 66 77 69","#b8755a",1.3):"")
++(k?narrow(36,lens(36,k))+lens(58,k)+ln(`M42 ${EY-3}Q45 ${EY-5} 48 ${EY-3}M68 ${EY-3}L${ear?76:80} ${EY}`,bridge(k),1.4):"")}
 const torsoSide=c=>sh("M50 89Q62 84 73 89Q81 98 79 118L77 136H47L45 117Q43 96 50 89Z",c,1.8);
 function decoSide(k){return k===0?ln("M50 90Q55 98 63 89","#c9c9c2",2.5):k===1?ln("M50 90Q55 98 63 89","#5d5d68",2.5):k===2?fl("M50 90L51 116L61 89Z","#fff")+fl("M51 94L55 93L54 110L51 113Z","#c23a51")+ln("M62 89L51 117","#16213d",2):
 k===3?sh("M68 89Q89 94 77 112Q70 101 68 89Z","#848ea3")+ln("M52 96V109","#fff",2):k===4?ln("M45 104H80M45 116H79M46 127H77","#2457a6",2)+sh("M50 87Q61 82 72 87L69 95H53Z","#2457a6"):sh("M49 89L52 100L61 89Z","#fff",1.2)+ln("M50 101V136","#72aad8")}
