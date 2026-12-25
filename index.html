@@ -10291,9 +10291,10 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.17A</div><style>
-#avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
-#avme svg{height:92px;width:auto;display:block}
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.18A</div><style>
+#avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
+#avme svg{height:92px;width:auto;display:block;filter:drop-shadow(0 0 1px #dcecff) drop-shadow(0 0 1px #dcecff)}
+#avtop>svg{filter:drop-shadow(0 0 1px #dcecff)}#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #inst{right:auto!important;left:16px!important;top:calc(204px + env(safe-area-inset-top))!important}
 .sw,.am{animation:.7s ease-in-out infinite alternate}
@@ -10309,7 +10310,7 @@ h.hidden=false}})()</script>
 #av[hidden]{display:none}html.iosapp #av{bottom:auto;height:100vh}
 body:has(#view.on) #avme,body:has(.scan) #avme,body:has(.rq) #avme,body:has(.rq) #ver{display:none}
 #avst{font:600 11px sans-serif;color:#93c5fd;margin-bottom:8px}#avtop{display:flex;gap:12px;align-items:center}
-#avtop>svg{width:104px;height:166px;flex:none;border-radius:18px;background:linear-gradient(#bae6fd,#e0f2fe)}
+#avtop>svg{width:104px;height:166px;flex:none;border-radius:18px;border:1px solid #2b4370;background:#0d1a33}
 #avtop>div{flex:1;min-width:0}
 #avreal,#avname{box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #38bdf880;background:#0b1426;color:#fff;font:700 16px sans-serif}
 #avg{display:flex;gap:8px;margin-top:10px}#avg button{flex:1}
@@ -10318,45 +10319,48 @@ body:has(#view.on) #avme,body:has(.scan) #avme,body:has(.rq) #avme,body:has(.rq)
 #avrows{flex:1;overflow:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
 #avrows p{margin:10px 0 5px;color:#93c5fd}
 #avrows div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
-#av #avrows button{padding:4px;background:#dbeafe;border-width:3px}#avrows svg{display:block;width:100%;height:48px}
+#av #avrows button{padding:4px;background:#14254a;border-width:3px}#avrows svg{display:block;width:100%;height:48px}
 #avbtn{display:flex;gap:8px}#av #avx{padding:14px 22px}#av #avsave{flex:1;background:linear-gradient(90deg,#34d399,#38bdf8);color:#041c14;font-weight:800;padding:14px}
 </style>
 <button type="button" id="avme" aria-label="내 프로필"></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="mcb" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2f7fd8"/><stop offset="1" stop-color="#8fc4f5"/></linearGradient><linearGradient id="mco" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc07d"/><stop offset="1" stop-color="#f08a32"/></linearGradient></svg>
 <div id="av" hidden role="dialog" aria-label="내 프로필">
 <div id="avst"></div>
-<div id="avtop"><svg viewBox="12 0 96 194"></svg><div>플래너 속 내 이름<input id="avreal" maxlength="20" placeholder="예: 홍길동" list="avnames" autocomplete="off"><datalist id="avnames"></datalist>표시할 이름<input id="avname" maxlength="12" placeholder="예: Mike" autocomplete="off"><div id="avg"><button type="button" data-g="m">남</button><button type="button" data-g="f">여</button></div></div></div>
+<div id="avtop"><svg viewBox="6 0 108 198"></svg><div>플래너 속 내 이름<input id="avreal" maxlength="20" placeholder="예: 홍길동" list="avnames" autocomplete="off"><datalist id="avnames"></datalist>표시할 이름<input id="avname" maxlength="12" placeholder="예: Mike" autocomplete="off"><div id="avg"><button type="button" data-g="m">남</button><button type="button" data-g="f">여</button></div></div></div>
 <div id="avrows"></div>
 <div id="avbtn"><button type="button" id="avx">닫기</button><button type="button" id="avsave">저장</button></div>
 </div>
 <script>(()=>{
-const SKIN=["#ffe1c9","#f3c39c","#c9906a","#8b5d40"],H="#42302a",HL="#6e5347",O="#4a342c";
+const SKIN=["#ffe1c9","#f3c39c","#c9906a","#8b5d40"],H="#2e2a3e",HL="#6fa8ee",O="#16264a";
 const DEF={real:"",name:"",bag:0,g:"m",hair:0,glasses:0,skin:0,top:0,bottom:0,shoes:0};
 const flag=cc=>cc?String.fromCodePoint(...[...cc].map(ch=>127397+ch.charCodeAt())):"";
-const sh=(d,f,w=1.5)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const BL="url(#mcb)",OR="url(#mco)";
+const sh=(d,f,w=1.5)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="${w*.55}" stroke-linejoin="round"/>`;
 const fl=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
 const ln=(d,s,w=1.5)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const ci=(x,y,r,f,w=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w?` stroke="${O}" stroke-width="${w}"`:""}/>`;
-const el=(x,y,rx,ry,f,w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${w?` stroke="${O}" stroke-width="${w}"`:""}/>`;
-const rc=(x,y,w,h,r,f,s=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${s?` stroke="${O}" stroke-width="${s}"`:""}/>`;
+const ci=(x,y,r,f,w=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${w?` stroke="${O}" stroke-width="${w*.55}"`:""}/>`;
+const el=(x,y,rx,ry,f,w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${w?` stroke="${O}" stroke-width="${w*.55}"`:""}/>`;
+const rc=(x,y,w,h,r,f,s=1.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${s?` stroke="${O}" stroke-width="${s*.55}"`:""}/>`;
 const tx=(x,y,t,n,cls="")=>`<text x="${x}" y="${y}" font-size="${n}" text-anchor="middle"${cls?` class="${cls}"`:""}>${t}</text>`;
-const limb=(d,w,col)=>ln(d,O,w+3)+ln(d,col,w);
+const limb=(d,w,col)=>ln(d,O,w+1.6)+ln(d,col,w);
 
 /* chibi: big head, round body. front: head centre (60,58). profile looks left. */
 const EYE="#2a1d1a";
+const mark=x=>ln(`M${x-9} 117Q${x} 112 ${x+9} 104`,"#4d9bf0",2.6)+ln(`M${x-8} 105Q${x} 110 ${x+9} 118`,"#f59a4a",2.6);
 const TOPS=[
-["흰 티","#fbfbf8",1,x=>ln(`M${x-8} 90Q${x} 99 ${x+8} 90`,"#c9c9c2",2.5)],
-["검정 티","#2b2b33",1,x=>ln(`M${x-8} 90Q${x} 99 ${x+8} 90`,"#5d5d68",2.5)],
+["흰 티","#f7faff",1,x=>ln(`M${x-8} 90Q${x} 99 ${x+8} 90`,"#c6d4ea",2.5)+mark(x)],
+["검정 티","#2b3454",1,x=>ln(`M${x-8} 90Q${x} 99 ${x+8} 90`,"#62709a",2.5)+mark(x)],
 ["정장","#2c3c63",0,x=>fl(`M${x-9} 89L${x} 114L${x+9} 89Z`,"#fff")+fl(`M${x-3} 93H${x+3}L${x+4} 109L${x} 114L${x-4} 109Z`,"#c23a51")+ln(`M${x-9} 90L${x-11} 102L${x-1} 116M${x+9} 90L${x+11} 102L${x+1} 116`,"#16213d",2)+ci(x,124,2,"#16213d")],
 ["후드","#9aa4b8",0,x=>sh(`M${x-14} 89Q${x} 108 ${x+14} 89Q${x} 84 ${x-14} 89Z`,"#848ea3")+ln(`M${x-5} 100V111M${x+5} 100V111`,"#fff",2)+ln(`M${x-12} 132L${x-8} 120H${x+8}L${x+12} 132`,"#6b758a")],
 ["패딩","#3579d9",0,x=>ln(`M${x-19} 103H${x+19}M${x-19} 115H${x+19}M${x-18} 126H${x+18}`,"#2457a6",2)+ln(`M${x} 90V136`,"#dbeafe",2)+sh(`M${x-11} 86Q${x} 82 ${x+11} 86L${x+9} 95H${x-9}Z`,"#2457a6")],
 ["셔츠","#aed8f7",0,x=>sh(`M${x-10} 88L${x} 96L${x-10} 100ZM${x+10} 88L${x} 96L${x+10} 100Z`,"#fff",1.2)+ln(`M${x} 97V136`,"#72aad8")+ci(x,106,1.5,O)+ci(x,117,1.5,O)+ci(x,128,1.5,O)]];
-const BOTS=[["청바지","#4f7fbe","long","#8db2e0"],["정장 바지","#30323e","long","#4b4e5e"],["면바지","#d2b183","long","#b39264"],["반바지","#73834f","short","#5d6b40"],["치마","#d0527a","skirt","#ea8ba8"]];
-const shoeFront=(x,k)=>k===0?sh(`M${x-9} 173Q${x} 169 ${x+9} 173Q${x+13} 187 ${x+7} 188H${x-7}Q${x-13} 187 ${x-9} 173Z`,"#fafafa")+ln(`M${x-10} 184H${x+10}`,"#ee5a5f",2.5):
- k===1?sh(`M${x-9} 160H${x+9}V174Q${x+14} 180 ${x+11} 188H${x-11}Q${x-14} 180 ${x-9} 174Z`,"#93592f")+ln(`M${x-9} 164H${x+9}`,"#f5e0b3",4):
+const BOTS=[["청바지","#4f7fbe","long","#8db2e0"],["정장 바지","#4a5578","long","#69759a"],["면바지","#d2b183","long","#b39264"],["반바지","#73834f","short","#5d6b40"],["치마","#d0527a","skirt","#ea8ba8"]];
+const shoeFront=(x,k)=>k===0?sh(`M${x-9} 173Q${x} 169 ${x+9} 173Q${x+13} 187 ${x+7} 188H${x-7}Q${x-13} 187 ${x-9} 173Z`,"#fafafa")+ln(`M${x-10} 184H${x+10}`,"#f59a4a",3):
+ k===1?sh(`M${x-9} 160H${x+9}V174Q${x+14} 180 ${x+11} 188H${x-11}Q${x-14} 180 ${x-9} 174Z`,"#b4692f")+ln(`M${x-9} 164H${x+9}`,"#f5e0b3",4):
  k===2?sh(`M${x-8} 175H${x+8}Q${x+14} 180 ${x+9} 188H${x-9}Q${x-14} 180 ${x-8} 175Z`,"#24212a")+ln(`M${x-5} 179Q${x} 177 ${x+5} 179`,"#8d8a96"):
  el(x,184,12,5,"#35ab76",1.8)+ln(`M${x-8} 182Q${x} 171 ${x+8} 182`,"#1e7450",3.5);
-const shoeSide=(x,k)=>k===0?sh(`M${x+8} 171V187Q${x} 190 ${x-13} 187Q${x-17} 178 ${x-7} 175Q${x-3} 170 ${x+8} 171Z`,"#fafafa")+ln(`M${x-13} 183H${x+7}`,"#ee5a5f",2.5):
- k===1?sh(`M${x+9} 158V187H${x-13}Q${x-17} 176 ${x-7} 173V158Z`,"#93592f")+ln(`M${x-6} 162H${x+8}`,"#f5e0b3",4):
+const shoeSide=(x,k)=>k===0?sh(`M${x+8} 171V187Q${x} 190 ${x-13} 187Q${x-17} 178 ${x-7} 175Q${x-3} 170 ${x+8} 171Z`,"#fafafa")+ln(`M${x-13} 183H${x+7}`,"#f59a4a",3):
+ k===1?sh(`M${x+9} 158V187H${x-13}Q${x-17} 176 ${x-7} 173V158Z`,"#b4692f")+ln(`M${x-6} 162H${x+8}`,"#f5e0b3",4):
  k===2?sh(`M${x+8} 175V187H${x-13}Q${x-16} 180 ${x-5} 177Z`,"#24212a"):
  sh(`M${x+9} 182H${x-13}Q${x-15} 188 ${x-11} 188H${x+9}Z`,"#35ab76")+ln(`M${x-8} 182Q${x-2} 171 ${x+4} 182`,"#1e7450",3.5);
 const SHOES=[["운동화",0],["부츠",1],["구두",2],["슬리퍼",3]];
@@ -10390,14 +10394,13 @@ f:[["단발",()=>[cap("M24 56C21 24 40 17 60 17C80 17 99 24 96 56L100 92Q90 101 
  ()=>ci(86,21,13,H,1.8)+cap("M31 48C32 26 50 18 68 20C92 22 101 44 95 66Q88 76 80 70Q84 54 70 46Q52 36 31 48Z")+ln("M74 23Q84 27 89 36","#ff6f9c",3)]]};
 
 const EY=65;
-const lens=(x,k)=>k===1?`<circle cx="${x}" cy="${EY}" r="9.5" fill="#ffffff22" stroke="#9a6431" stroke-width="2"/>`:
- k===2?`<rect x="${x-10}" y="${EY-8}" width="20" height="17" rx="5" fill="#ffffff22" stroke="#1b1b22" stroke-width="2.8"/>`:
+const lens=(x,k)=>k===1?`<circle cx="${x}" cy="${EY}" r="8.5" fill="#ffffff22" stroke="#b9793a" stroke-width="1.3"/>`:
+ k===2?`<rect x="${x-10}" y="${EY-8}" width="20" height="16" rx="6" fill="#ffffff22" stroke="#16264a" stroke-width="1.6"/>`:
  k===3?ln(`M${x-10} ${EY-7}H${x+10}`,"#3f4757",3)+ln(`M${x-9} ${EY-6}Q${x-10} ${EY+10} ${x} ${EY+10}Q${x+10} ${EY+10} ${x+9} ${EY-6}`,"#9aa4b2",1.2):
  sh(`M${x-11} ${EY-7}H${x+10}Q${x+11} ${EY+9} ${x} ${EY+9}Q${x-11} ${EY+9} ${x-11} ${EY-7}Z`,"#16161d");
 const bridge=k=>k===1?"#9a6431":k===3?"#3f4757":"#1b1b22";
 /* front: two lenses; profile: ONE lens and the temple arm back to the ear */
 const GLASS=[["없음",()=>""],...["둥근테","뿔테","반무테","선글라스"].map((n,i)=>[n,()=>lens(47,i+1)+lens(73,i+1)+ln(`M57 ${EY-3}Q60 ${EY-6} 63 ${EY-3}`,bridge(i+1),2)])];
-const glassSide=k=>k?ln(`M51 ${EY-3}L68 ${EY}`,bridge(k),2.4)+lens(41,k):"";
 
 const eye=x=>el(x,EY,4.3,5.6,EYE)+ci(x+1.5,EY-2.2,1.8,"#fff")+ci(x-1.4,EY+2.3,.8,"#fff");
 const blush=x=>el(x,76,6,3.4,"#ff7d8a5e");
@@ -10410,12 +10413,12 @@ return [h[0],ci(27,64,6,s,1.8)+ci(93,64,6,s,1.8)+el(60,58,34,32,s,1.8)
 +h[1]+GLASS[a.glasses][1]()]}
 
 /* bags. front(k)->[behind, over] ; side(k)->[behind, over] */
-const BAGS=[["백팩","#f0832f"],["크로스백","#2f9e6b"],["토트백","#c2416b"],["힙색","#7657d1"]];
+const BAGS=[["백팩",OR],["크로스백",BL],["토트백",OR],["힙색",BL]];
 function bagFront(k){const c=BAGS[k][1];return k===0?[rc(28,94,18,36,9,c)+rc(74,94,18,36,9,c),ln("M47 91Q43 108 45 122M73 91Q77 108 75 122","#9a4a15",4)]:
 k===1?["",ln("M46 91L80 128",O,5)+ln("M46 91L80 128","#7a5236",2.6)+rc(72,122,22,18,7,c)+ln("M76 129H91","#1c6b47")]:
 k===2?["",ln("M82 130Q86 116 92 130",O,3)+rc(78,129,22,21,5,c)+ln("M82 136H96","#eb8ca6",2.5)]:
 ["",ln("M42 130L78 130","#2b2835",4)+rc(47,127,26,15,7,c)+ln("M52 133H68","#c3b0f5")]}
-function bagSide(k){const c=BAGS[k][1];return k===0?[rc(68,92,27,39,13,c)+rc(80,109,16,17,6,"#d2691f"),ln("M62 91Q76 101 72 122","#9a4a15",4.5)]:
+function bagSide(k){const c=BAGS[k][1];return k===0?[rc(68,92,27,39,13,c)+rc(80,109,16,17,6,"#e47f32"),ln("M62 91Q76 101 72 122","#9a4a15",4.5)]:
 k===1?["",ln("M58 92L80 124",O,5)+ln("M58 92L80 124","#7a5236",2.6)+rc(70,121,22,18,7,c)]:
 k===2?["",ln("M66 92Q84 104 82 124",O,5)+ln("M66 92Q84 104 82 124","#8f2f4f",2.6)+rc(72,120,22,22,5,c)]:
 ["",ln("M48 128H76","#2b2835",4)+rc(64,125,22,15,7,c)]}
@@ -10428,14 +10431,17 @@ function armF(a,s,d,half){const[,col,short]=TOPS[a.top];return short?limb(d,8,s)
 function front(a,happy,hold){const s=SKIN[a.skin],t=TOPS[a.top],[hb,head]=headFront(a,happy),[bb,bo]=bagFront(a.bag);
 const arms=hold?armF(a,s,"M46 98Q32 116 42 120","M46 98L40 106")+armF(a,s,"M74 98Q88 116 78 120","M74 98L80 106")
 :armF(a,s,"M46 97Q37 108 35 124","M46 97L40 106")+armF(a,s,"M74 97Q83 108 85 124","M74 97L80 106")+hand(35,127,s)+hand(85,127,s);
-const book=hold?sh("M32 110L60 117L88 110V134L60 142L32 134Z","#1f8a80")+fl("M35 113L59 119V138L35 131Z","#fffdf2")+fl("M85 113L61 119V138L85 131Z","#fffdf2")+tx(47,130,"✈",13)+ln("M66 124L80 120.5M66 129L80 125.5","#9aa4b2",1.4)+hand(34,124,s)+hand(86,124,s):"";
-return el(60,190,34,4.5,"#0000001f")+hb+bb+lowerFront(a,s)+torsoFront(t[1])+t[3](60)+bo+arms+head+book}
+const book=hold?sh("M32 110L60 117L88 110V134L60 142L32 134Z",BL)+fl("M35 113L59 119V138L35 131Z","#fffdf2")+fl("M85 113L61 119V138L85 131Z","#fffdf2")+tx(47,130,"✈",13)+ln("M66 124L80 120.5M66 129L80 125.5","#9aa4b2",1.4)+hand(34,124,s)+hand(86,124,s):"";
+return (hold?"":cross())+hb+bb+lowerFront(a,s)+torsoFront(t[1])+t[3](60)+bo+arms+head+book}
 
-/* profile, looking left: one eye, one lens, small nose */
-function headSide(a){const s=SKIN[a.skin],f=a.g==="f";
-return el(62,58,32,32,s,1.8)+fl("M33 60Q24 68 34 72Z",s)+ln("M32.5 61Q24.5 68 33.5 72",O,1.8)
-+eye(41)+(f?ln("M38 61L34 58",EYE,1.8):"")+ln("M35 54Q41 50 47 53",H,2.2)+blush(48)+ln("M35 78Q40 83 46 79","#9c3142",2.4)
-+HAIR[a.g][a.hair][2]()+ci(70,66,6,s,1.6)+ln("M68 64Q73 66 69 69","#b8755a",1.3)+glassSide(a.glasses)}
+/* three-quarter view, looking left: same head as the front, features turned */
+const narrow=(x,t)=>`<g transform="translate(${x} 0) scale(.78 1) translate(${-x} 0)">${t}</g>`;
+const hairBack=a=>`<g transform="translate(2 0)">${HAIR[a.g][a.hair][1]()[0]}</g>`;
+function headSide(a){const s=SKIN[a.skin],f=a.g==="f",h=HAIR[a.g][a.hair][1](),k=a.glasses;
+return `<g transform="translate(2 0)">`+ci(91,65,6,s,1.8)+el(60,58,34,32,s,1.8)
++ln("M32 54Q36 51 41 53M53 53Q59 51 64 54",H,2)+narrow(36,eye(36))+eye(58)+(f?ln("M32.5 61L30 58.5M63 61L66.5 58.5",EYE,1.6):"")
++narrow(30,blush(30))+blush(68)+ln("M45 70Q43 73 46 74","#c98a70",1.3)+ln("M41 78Q47 84 55 78","#9c3142",2.2)+h[1]
++(k?narrow(36,lens(36,k))+lens(58,k)+ln(`M42 ${EY-3}Q45 ${EY-5} 48 ${EY-3}M68 ${EY-3}L88 ${EY-1}`,bridge(k),1.4):"")+"</g>"}
 const torsoSide=c=>sh("M50 89Q62 84 73 89Q81 98 79 118L77 136H47L45 117Q43 96 50 89Z",c,1.8);
 function decoSide(k){return k===0?ln("M50 90Q55 98 63 89","#c9c9c2",2.5):k===1?ln("M50 90Q55 98 63 89","#5d5d68",2.5):k===2?fl("M50 90L51 116L61 89Z","#fff")+fl("M51 94L55 93L54 110L51 113Z","#c23a51")+ln("M62 89L51 117","#16213d",2):
 k===3?sh("M68 89Q89 94 77 112Q70 101 68 89Z","#848ea3")+ln("M52 96V109","#fff",2):k===4?ln("M45 104H80M45 116H79M46 127H77","#2457a6",2)+sh("M50 87Q61 82 72 87L69 95H53Z","#2457a6"):sh("M49 89L52 100L61 89Z","#fff",1.2)+ln("M50 101V136","#72aad8")}
@@ -10444,14 +10450,14 @@ function legSide(a,s){const[,col,kind]=BOTS[a.bottom],d="M62 132L61 176";
 return (kind==="long"?limb(d,13,col):kind==="short"?limb(d,10,s)+limb("M62 132L61.5 152",13,col):limb(d,10,s))+shoeSide(61,a.shoes)}
 function hips(a){const[,col,kind,det]=BOTS[a.bottom];return kind==="skirt"?sh("M49 130H76L86 159Q62 167 39 159Z",col)+ln("M57 137L52 159M69 137L74 159",det):sh("M47 129H77L76 141Q62 148 48 141Z",col)}
 function walk(a,cc){const s=SKIN[a.skin],t=TOPS[a.top],[bb,bo]=bagSide(a.bag);
-return el(64,190,36,4.5,"#0000001f")+`<g class="sw sw2">${legSide(a,s)}</g><g class="bob"><g class="am am1">${armSide(a,s)}</g></g><g class="sw sw1">${legSide(a,s)}</g>`
-+`<g class="bob">${flagPole(a.bag,cc)}${bb}${torsoSide(t[1])}${decoSide(a.top)}${hips(a)}${bo}${headSide(a)}<g class="am am2">${armSide(a,s)}</g></g>`+ln("M112 156H128M108 169H132M116 182H128","#7fb8e6",2.5)}
+return cross()+`<g class="sw sw2">${legSide(a,s)}</g><g class="bob"><g class="am am1">${armSide(a,s)}</g></g><g class="sw sw1">${legSide(a,s)}</g>`
++`<g class="bob">${flagPole(a.bag,cc)}${hairBack(a)}${bb}${torsoSide(t[1])}${decoSide(a.top)}${hips(a)}${bo}${headSide(a)}<g class="am am2">${armSide(a,s)}</g></g>`}
 function work(a){const s=SKIN[a.skin],t=TOPS[a.top],[,col,kind]=BOTS[a.bottom],[,sc,short]=TOPS[a.top];
 const d="M70 151L45 153L43 178";
 const legs=kind==="long"?limb(d,13,col):limb(d,10,s)+(kind==="short"?limb("M70 151L55 152",13,col):sh("M76 142L44 144L42 162L78 162Z",col));
 const arm=(short?limb("M66 114L68 134L46 136",8,s)+limb("M66 114L67 124",11,sc):limb("M66 114L68 134L46 136",10.5,sc))+hand(42,136,s);
-return el(62,190,56,4.5,"#0000001f")+rc(94,114,9,50,4.5,"#56637a")+rc(56,156,46,9,4.5,"#56637a")+ln("M80 165V184M66 189H94M80 184L68 189M80 184L92 189","#56637a",4)
-+legs+shoeSide(44,a.shoes)+`<g transform="translate(6 16)">${torsoSide(t[1])}${decoSide(a.top)}<g class="nod">${headSide(a)}</g></g>`
+return cross()+rc(94,114,9,50,4.5,"#56637a")+rc(56,156,46,9,4.5,"#56637a")+ln("M80 165V184M66 189H94M80 184L68 189M80 184L92 189","#56637a",4)
++legs+shoeSide(44,a.shoes)+`<g transform="translate(6 16)">${hairBack(a)}${torsoSide(t[1])}${decoSide(a.top)}<g class="nod">${headSide(a)}</g></g>`
 +rc(2,139,54,7,3,"#b57844")+ln("M8 146V188M50 146V188","#86542c",5)
 +sh("M6 109H13L27 134H20Z","#8b93a3")+sh("M18 134H48V139H18Z","#b8c0cc")+arm
 +rc(2,125,11,14,2.5,"#fff")+ln("M13 128Q19 131 13 135",O)+tx(8,121,"♨",10,"tw")}
@@ -10460,7 +10466,9 @@ if(mode==="now")return walk(a,cc[0]);
 if(mode==="work")return work(a);
 if(mode==="soon")return`<g class="hop">${front(a,1,1)}</g>`+ci(104,42,2.6,"#fff",1)+ci(112,35,4.2,"#fff",1)+el(136,22,28,20,"#fff",1.5)+tx(136,cc.length>1?30:33,cc.slice(0,2).map(flag).join(""),cc.length>1?19:28)+tx(12,26,"✨",15,"tw")+tx(108,150,"✨",15,"tw");
 return front(a)}
-const BOX={now:"18 4 134 190",soon:"4 0 164 196",work:"0 16 110 180",front:"12 0 96 194"};
+const stroke=(d,c,w,cls="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${cls}/>`;
+const cross=(y=186)=>stroke(`M10 ${y+8}Q62 ${y+4} 134 ${y-14}`,BL,6)+stroke(`M16 ${y-9}Q62 ${y+2} 128 ${y+7}`,OR,5);
+const BOX={now:"8 4 146 194",soon:"4 0 164 198",work:"0 16 138 182",front:"6 0 108 198"};
 const $=i=>document.getElementById(i);
 let me={...DEF},draft;try{me={...DEF,...JSON.parse(localStorage.getItem("profile")||"{}")}}catch(_){}
 const clamp=a=>{const n={hair:4,glasses:GLASS.length,skin:4,top:TOPS.length,bottom:BOTS.length,shoes:4,bag:4};for(const k in n)if(!(a[k]>=0&&a[k]<n[k]))a[k]=0;if(a.g!=="f")a.g="m";return a};clamp(me);
