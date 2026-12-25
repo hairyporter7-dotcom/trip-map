@@ -26,7 +26,7 @@ const KEY=[/(합\s*계|총\s*(결제|합계)?\s*금?\s*액|결제\s*(금\s*액|�
 let amount=0;for(const k of KEY){for(let i=0;i<rows.length&&!amount;i++){const r=rows[i];if(!k.test(r)||SKIP.test(r))continue;const v=nums(r);const nx=v.length?v:nums(rows[i+1]||"");if(nx.length)amount=Math.max(...nx)}if(amount)break}
 if(!amount){const c=[];rows.forEach(r=>{if(SKIP.test(r))return;const m=r.replace(/[,，]/g,"").match(/(?:[¥￥₩]\s*-?|^\s*-)(\d+(\.\d{1,2})?)|(\d+(\.\d{1,2})?)\s*(?:円|원|元)/g);if(m)m.forEach(x=>c.push(+x.replace(/[^\d.]/g,"")));else if(/\d[,，]\d{3}/.test(r))c.push(...nums(r).filter(n=>n>=100))});if(c.length)amount=Math.max(...c)}
 const d=all.match(/(20\d\d)\s*[-.\/年년]\s*(\d{1,2})\s*[-.\/月월]\s*(\d{1,2})/),date=d?d[1]+"-"+d[2].padStart(2,"0")+"-"+d[3].padStart(2,"0"):"";
-const store=(rows.find(r=>/[A-Za-z가-힣ぁ-ヿ一-鿿]{2}/.test(r)&&!/(영\s*수\s*증|領\s*収|レシート|小票|账单|20\d\d|TEL|전화|電話|사업자|대표|주소)/i.test(r))||"").slice(0,30);
+const store=(rows.find(r=>/[A-Za-z가-힣ぁ-ヿ一-鿿]{2}/.test(r)&&!/^\s*[<〈‹]|Services|Payments|账单详情|支付成功|交易成功/i.test(r)&&!/(영\s*수\s*증|領\s*収|レシート|小票|账单|20\d\d|TEL|전화|電話|사업자|대표|주소)/i.test(r))||"").slice(0,30);
 const cat=[["교통",/택시|タクシー|滴滴|出行|버스|バス|KTX|지하철|地铁|駅|船|ターミナル|주유|항공/i],["숙박",/호텔|ホテル|酒店|宾馆|旅館|모텔|펜션|게스트/i],["입장·체험",/입장|入場|门票|온천|温泉|体験|체험|박물관|公园/],["식비",/식당|국밥|갈비|카페|커피|치킨|ラーメン|食堂|寿司|居酒屋|カフェ|珈琲|餐|饭|面|咖啡|奶茶|焼肉|うどん|そば|음식|주점|맥주|ビール/]].find(([,re])=>re.test(all));
 return{date,store,amount,currency,cat:cat?cat[0]:"쇼핑·기타"}}
 window.Receipt={async scan(file,code,say){const img=await createImageBitmap(file,{imageOrientation:"from-image"}),rows=await ocr(img,say);return{rows,...parse(rows,code)}},parse}})();
