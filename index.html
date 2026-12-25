@@ -10288,7 +10288,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.09A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.10A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
 #avme svg{height:92px;width:auto;display:block}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10465,4 +10465,19 @@ $("avsave").onclick=()=>{me={...draft,name:$("avname").value.trim(),real:$("avre
 $("avx").onclick=()=>$("av").hidden=true;
 chip();
 })()</script>
+<style>html,body{overscroll-behavior:none}#ptr{position:fixed;left:50%;top:0;z-index:2500;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#111b30;border:1px solid #38bdf880;box-shadow:0 6px 20px #0008;display:flex;align-items:center;justify-content:center;color:#7dd3fc;font:800 22px/1 sans-serif;pointer-events:none;opacity:0;transform:translateY(-60px)}#ptr.back{transition:transform .25s,opacity .25s}#ptr.ready{background:#38bdf8;color:#04131f}#ptr i{display:block;font-style:normal}#ptr.spin i{animation:ptr .8s linear infinite}@keyframes ptr{to{transform:rotate(360deg)}}#ptrmsg{position:fixed;left:50%;top:max(56px,calc(env(safe-area-inset-top) + 10px));transform:translateX(-50%);z-index:2500;background:#0f766e;color:#fff;border-radius:99px;padding:8px 16px;font:700 13px sans-serif;white-space:nowrap}</style>
+<div id="ptr" aria-hidden="true"><i>↻</i></div>
+<script>(()=>{const p=document.getElementById("ptr"),ico=p.firstChild,LIMIT=90;let y0=null,x0=0,d=0,busy=false;
+const blocked=()=>document.querySelector("#view.on,.rq,.scan,#pick:not([hidden]),#av:not([hidden]),.lightbox");
+const draw=()=>{const s=Math.min(d,LIMIT*1.4);p.style.opacity=Math.min(1,s/50);p.style.transform=`translateY(${s-20}px)`;ico.style.transform=`rotate(${s*3}deg)`;p.classList.toggle("ready",d>=LIMIT)};
+const hide=()=>{p.classList.add("back");p.classList.remove("ready");p.style.opacity=0;p.style.transform="translateY(-60px)"};
+addEventListener("pointerdown",e=>{if(busy||blocked()||e.clientY>170||e.target.closest("button,input,a,label,select"))return;e.stopPropagation();y0=e.clientY;x0=e.clientX;d=0;p.classList.remove("back")},true);
+addEventListener("pointermove",e=>{if(y0===null)return;e.stopPropagation();const dy=e.clientY-y0;d=dy>0&&dy>Math.abs(e.clientX-x0)?dy*.8:0;draw()},true);
+addEventListener("pointercancel",()=>{y0=null;if(!busy)hide()},true);
+addEventListener("pointerup",async e=>{if(y0===null)return;y0=null;if(d<LIMIT){hide();return}busy=true;p.classList.add("back","spin");ico.style.transform="";p.style.transform="translateY(80px)";
+try{const r=await navigator.serviceWorker.getRegistration();if(r)await Promise.race([r.update(),new Promise(ok=>setTimeout(ok,4000))])}catch(_){}
+try{sessionStorage.setItem("ptr",navigator.onLine?"새로고침했어요":"오프라인이라 저장된 내용을 열었어요")}catch(_){}
+setTimeout(()=>location.reload(),600)},true);
+addEventListener("touchmove",e=>{if(y0!==null&&e.cancelable)e.preventDefault()},{passive:false,capture:true});
+try{const m=sessionStorage.getItem("ptr");if(m){sessionStorage.removeItem("ptr");const t=document.createElement("div");t.id="ptrmsg";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}}catch(_){}})();</script>
 </body></html>
