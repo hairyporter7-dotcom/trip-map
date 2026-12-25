@@ -10221,7 +10221,7 @@ new MutationObserver(fix).observe(box,{childList:true});fix()}
 const norm=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
 function myName(){try{const p=JSON.parse(localStorage.getItem("profile")||"{}");return p.real&&p.name?{real:p.real,nick:p.name}:null}catch(_){return null}}
 function arrange(list){const p=myName();if(!p)return list;const i=list.findIndex(n=>norm(n)===norm(p.real));return i<0?list:[p.nick,...list.slice(0,i),...list.slice(i+1)]}
-function mood(){const n=today(),cc=m=>{const a=[...new Set((m.areas||[]).map(country).filter(Boolean))];return a.length>1?a.filter(x=>x!=="KR"):a};
+function mood(){if(!trips.length&&window.__MOOD__)return;const n=today(),cc=m=>{const a=[...new Set((m.areas||[]).map(country).filter(Boolean))];return a.length>1?a.filter(x=>x!=="KR"):a};
 const list=trips.map(meta).filter(m=>m&&m.start),cur=list.find(m=>m.start<=n&&n<=m.end);
 if(cur){const at=(cur.places||[]).filter(p=>p.date&&p.date<=n).sort((a,b)=>a.date.localeCompare(b.date)).pop(),here=at&&country({at:[at.lng,at.lat]});window.__MOOD__={mode:"now",cc:here?[here]:cc(cur)}}
 else{const nx=list.filter(m=>m.start>n&&(Date.parse(m.start)-Date.parse(n))/864e5<=7).sort((a,b)=>a.start.localeCompare(b.start))[0];window.__MOOD__=nx?{mode:"soon",cc:cc(nx)}:{mode:"work",cc:[]}}
@@ -10256,7 +10256,7 @@ locate();
 $("zin").onclick=()=>zoom(.6);$("zout").onclick=()=>zoom(1.6);$("zall").onclick=()=>{sel=null;document.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));fit(trips)};
 $("file").onchange=async e=>{await open;let n=0,fail=false,kept=0;const before=(await all()).length;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);if(old&&(old.share||newer(info({title,html}).asOf,info(old).asOf)<0)){kept++;continue}await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state,photos:old&&old.photos});n++}catch(_){fail=true}}e.target.value="";await render();const same=kept+n-((await all()).length-before);$("msg").textContent=fail?"저장 공간이 부족합니다.":same>0?"같은 여행은 하나만 남겼어요 (웹 버전 우선, 그다음 최신 파일).":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
 $("back").onclick=()=>{setTimeout(render,100);$("view").classList.remove("on");$("frame").srcdoc=""};
-window.rerender=()=>render();addEventListener("visibilitychange",()=>{if(!document.hidden)mood()});addEventListener("pageshow",()=>mood());addEventListener("resize",draw);open.then(render)})();
+window.rerender=()=>render();window.remood=()=>{if(trips.length)mood()};addEventListener("visibilitychange",()=>{if(!document.hidden)mood()});addEventListener("pageshow",()=>mood());addEventListener("resize",draw);open.then(render)})();
 </script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js");navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}</script><style>#inst{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:50;background:#fbbf24;color:#111;border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px #0006}#instHelp{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0f1c38;color:#eaf2ff;border:1px solid #2b4370;border-radius:18px;padding:18px;font-size:15px;line-height:1.8}#instHelp button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:#38bdf8;font-weight:800}#inst[hidden],#instHelp[hidden]{display:none}body:has(#view.on) #inst{display:none}</style>
 <button type="button" id="inst" hidden>📲 홈 화면에 추가</button><div id="instHelp" hidden><div id="instText"></div><button type="button" id="instClose">닫기</button></div>
 <script>(()=>{const b=document.getElementById("inst"),h=document.getElementById("instHelp"),t=document.getElementById("instText"),ua=navigator.userAgent;
@@ -10271,7 +10271,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.05A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.05B</div><style>
 #me{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
 #me svg{height:92px;width:auto;display:block}
 #me b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10434,9 +10434,12 @@ const clamp=a=>{const n={hair:4,glasses:GLASS.length,skin:4,top:TOPS.length,bott
 const svg=(a,box)=>`<svg viewBox="${box}">${art(a)}</svg>`,HEAD="31 3 58 58";
 const ROWS=[["hair","헤어스타일",a=>HAIR[a.g],HEAD],["glasses","안경",()=>GLASS,HEAD],["skin","피부색",()=>SKIN.map((x,i)=>["피부색 "+(i+1)]),HEAD],["top","상의",()=>TOPS,"30 50 60 64"],["bottom","하의",()=>BOTS,"28 98 64 94"],["shoes","신발",()=>SHOES,"36 160 48 33"],["bag","가방",()=>BAGS,"28 54 66 76"]];
 const LABEL={now:"여행 중",soon:"여행 준비 중",work:"근무 중"};
-function chip(){const m=window.__MOOD__||{mode:"work",cc:[]};$("me").innerHTML=`<svg viewBox="${BOX[m.mode]}">${art(me,m.mode,m.cc)}</svg><b></b>`;$("me").querySelector("b").textContent=me.name||"내 이름";$("me").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`)}
+let drawn="",fail="";
+function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},key=JSON.stringify([m,me]);if(key===drawn)return;try{$("me").innerHTML=`<svg viewBox="${BOX[m.mode]}">${art(me,m.mode,m.cc)}</svg><b></b>`;$("me").querySelector("b").textContent=me.name||"내 이름";$("me").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
 window.avatarRefresh=chip;
-function paint(){const y=$("avrows").scrollTop;$("avtop").querySelector("svg").innerHTML=art(draft);const m=window.__MOOD__||{mode:"work"};$("avst").textContent=`지금 모습: ${LABEL[m.mode]} · 이 폰에 등록된 여행 ${window.__COUNT__||0}개`+(m.mode==="work"?" (진행 중이거나 7일 안에 떠나는 여행이 없어요)":"");document.querySelectorAll("#avg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===draft.g));
+// keep the pose in step with the trip list even if a refresh was missed
+const check=()=>{window.remood&&window.remood();chip()};setInterval(()=>{if(!document.hidden)check()},2000);addEventListener("focus",check);
+function paint(){const y=$("avrows").scrollTop;$("avtop").querySelector("svg").innerHTML=art(draft);const m=window.__MOOD__||{mode:"work"};$("avst").textContent=`지금 모습: ${LABEL[m.mode]} · 이 폰에 등록된 여행 ${window.__COUNT__||0}개`+(m.mode==="work"?" (진행 중이거나 7일 안에 떠나는 여행이 없어요)":"")+(fail?" · 오류: "+fail:"");document.querySelectorAll("#avg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===draft.g));
 $("avrows").innerHTML=ROWS.map(([k,label,list,box])=>`<p>${label}</p><div>${list(draft).map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-label="${o[0]}" aria-pressed="${draft[k]===i}">${svg({...draft,[k]:i},box)}</button>`).join("")}</div>`).join("");$("avrows").scrollTop=y}
 $("me").onclick=()=>{draft={...me};$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;paint()};
 $("avg").onclick=e=>{const g=e.target.dataset.g;if(g){draft.g=g;paint()}};
