@@ -10291,7 +10291,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.22A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.23A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme svg{height:98px;width:auto;display:block}#avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #avme svg,#avtop>svg,#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
@@ -10412,13 +10412,12 @@ let pend=0;function redraw(){if(pend)return;pend=setTimeout(()=>{pend=0;chip();i
 const check=()=>{window.remood&&window.remood();chip()};setInterval(()=>{if(!document.hidden)check()},2000);addEventListener("focus",check);
 const btn=(attr,val,on,inner)=>`<button type="button" data-${attr}="${val}" aria-pressed="${on}">${inner}</button>`;
 function paint(){const sc=$("avrows").scrollTop,tabs=$("avrows").querySelector(".tabs"),tx=tabs?tabs.scrollLeft:0,m=window.__MOOD__||{mode:"work",cc:[]},pv=$("avtop").querySelector("svg"),cc=m.cc&&m.cc.length?m.cc:["CN"],cu=isCustom(draft),c=cfgOf(draft);
-pv.setAttribute("viewBox",boxOf(draft,pose));pv.innerHTML=artOf(draft,pose,cc);
-$("avst").textContent=`지금 모습: ${LABEL[m.mode]} · 등록된 여행 ${window.__COUNT__||0}개`+(fail?" · 오류: "+fail:"");
+pose=m.mode;pv.setAttribute("viewBox",boxOf(draft,pose));pv.innerHTML=artOf(draft,pose,cc);
+$("avst").textContent=`지금 모습: ${LABEL[m.mode]} (여행 일정에 따라 자동) · 등록된 여행 ${window.__COUNT__||0}개`+(fail?" · 오류: "+fail:"");
 let h=`<div class="seg">${btn("s","preset",!cu,"완성 캐릭터")}${btn("s","custom",cu,"직접 꾸미기")}</div>`;
 if(!cu)h+=`<div class="chars">${CHARS.map(([k,t])=>btn("c",k,charOf(draft)===k,`<svg viewBox="${BOX.front}">${preset(k,"")}</svg><span>${t}</span>`)).join("")}</div><small>옆모습 걷기·근무·설렘 그림이 모두 있는 캐릭터예요.</small>`;
 else{const list=OPT[c.g];if(!list.some(o=>o[0]===cat))cat=list[0][0];const[key,,names,box]=list.find(o=>o[0]===cat);
 h+=`<div class="seg">${btn("g","m",c.g==="m","남자")}${btn("g","f",c.g==="f","여자")}</div><div class="tabs">${list.map(([k,t])=>btn("t",k,cat===k,t)).join("")}</div><div class="opts">${names.map((t,i)=>{const u=pictureOf({...c,[key]:i});return btn("o",i,c[key]===i,`<svg viewBox="${box}">${u?whole(u):""}</svg><span>${key==="skin"?"피부 "+t:t}</span>`)}).join("")}</div>`}
-h+=`<p>움직임 미리보기</p><div class="seg four">${[["","정면"],["now","여행 중"],["soon","출발 전"],["work","근무"]].map(([k,t])=>btn("p",k,pose===k,t)).join("")}</div>`;
 $("avrows").innerHTML=h;$("avrows").scrollTop=sc;const t2=$("avrows").querySelector(".tabs");if(t2)t2.scrollLeft=tx}
 $("avme").onclick=()=>{draft={...me,cfg:cfgOf(me)};pose=(window.__MOOD__||{mode:"work"}).mode;$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;$("avrows").scrollTop=0;paint()};
 $("avrows").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
