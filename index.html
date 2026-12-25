@@ -10271,7 +10271,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.03A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.04A</div><style>
 #me{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
 #me svg{height:82px;width:auto;display:block}
 #me b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10343,16 +10343,23 @@ const BAG=[["백팩",f=>[rc(2,62,36,48,12,"#f97316")+rc(7,93,24,14,5,"#ea580c"),
 ["숄더백",f=>["",line("M62 64Q82 68 78 90","#831843",3)+p("M65 86H93L97 118H61Z","#e11d48")]],
 ["힙색",f=>["",line("M32 98L68 103","#111827",3)+rc(30,91,40,24,11,"#7c3aed")]]];
 // flag stuck into the bag, fluttering outside: [pole base x, y, pole top x, side, viewBox]
-const POLE=[[10,72,-2,-1,"-40 0 140 157"],[84,95,100,1,"0 0 138 157"],[88,90,104,1,"0 0 140 157"],[66,94,82,1,"0 0 118 157"]];
+const POLE=[[88,72,101,1,"0 0 140 157"],[84,95,100,1,"0 0 138 157"],[88,90,104,1,"0 0 140 157"],[66,94,84,1,"0 0 120 157"]];
 function pole(bag,cc){if(!cc)return"";const[x,y,t,side]=POLE[bag];return line(`M${x} ${y}L${t} 10`,"#475569",3)+c(t,9,3,"#fbbf24")+`<g class="wave" style="transform-origin:${t}px 24px">`+tx(t+side*17,36,flag(cc),32)+"</g>"}
 const WALK=[["#3b82f6",143],["#1f2937",143],["#a16207",124],["#db2777",0]];
-function walkLegs(a,s){const[col,y]=WALK[a.bottom];return[0,1].map(i=>{const x=i?56:44;return`<g class="st${i?" st1":""} st">`+(y<143?line(`M${x} 108V144`,s,9):"")+(y?line(`M${x} 108V${y-4}`,col,11):"")+SHOES[a.shoes][1](f=>f(x-9))+"</g>"}).join("")+(a.bottom===3?p("M34 104H66L73 126H27Z",col):rc(33,103,34,9,3,col))}
+function walkLegs(a,s){const[col,y]=WALK[a.bottom];return[0,1].map(i=>{const x=i?56:44;return`<g class="st${i?" st1":""} st">`+(y<143?line(`M${x} 108V144`,s,9):"")+(y?line(`M${x} 108V${y-4}`,col,11):"")+`<g transform="matrix(-1 0 0 1 ${2*x} 0)">`+SHOES[a.shoes][1](f=>f(x-9))+"</g></g>"}).join("")+(a.bottom===3?p("M34 104H66L73 126H27Z",col):rc(33,103,34,9,3,col))}
 function face(a,happy){const s=SKIN[a.skin];return c(29,41,4,s)+c(71,41,4,s)+c(50,38,22,s)+(happy?line("M37 41Q41 36 45 41M55 41Q59 36 63 41","#1f2937",2):c(41,40,2.4,"#1f2937")+c(59,40,2.4,"#1f2937"))+(a.g==="f"?line("M37 37L39 38M63 37L61 38","#1f2937",1.3):"")+c(36,47,3.5,"#fb718566")+c(64,47,3.5,"#fb718566")+(happy?p("M43 49Q50 60 57 49Z","#9f1239"):line("M44 50Q50 55 56 50","#9f1239",1.8))}
+// walking pose: turned to the left, bag and flag trailing behind on the right
+const SLEEVE=["#ef4444","#64748b","#f8fafc","#1d4ed8"];
+function side(a,h,cc){const s=SKIN[a.skin],col=SLEEVE[a.top],[back,front]=BAG[a.bag][1](),turn=t=>a.bag?t:`<g transform="matrix(-1 0 0 1 100 0)">${t}</g>`;
+const torso=p("M41 63Q50 59 59 63L62 106H38Z",col)+(a.top===1?p("M55 62Q70 68 58 80Z","#475569"):a.top===2?p("M41 63L47 72L50 62Z","#cbd5e1")+line("M42 72V104","#94a3b8",1.5):a.top===3?line("M39 77H61M38 90H62M38 100H62","#60a5fa",2):line("M42 63Q47 68 53 62","#fff",2));
+const arm=`<g class="st st1" style="transform-origin:50px 70px">`+(a.top?line("M50 69V97",col,9):line("M50 69V97",s,7.5)+line("M50 69V79",col,10))+c(50,101,4.5,s)+"</g>";
+const head=c(50,38,22,s)+c(29,42,3.5,s)+c(61,42,4,s)+line("M60 40Q63 42 60 45","#b45309",1.2)+c(35,40,2.4,"#1f2937")+c(49,40,2.4,"#1f2937")+(a.g==="f"?line("M31 37L33 38","#1f2937",1.3):"")+c(32,47,3,"#fb718566")+line("M33 50Q37 54 43 51","#9f1239",1.8)+p("M58 20Q76 28 71 50Q66 56 62 52Q70 36 58 20Z",H);
+return walkLegs(a,s)+`<g class="bob">${pole(a.bag,cc)}${turn(back)}${h[1]}<rect x="45" y="55" width="10" height="10" fill="${s}"/>${torso}${head}${h[2]}<g transform="translate(-8 0)">${GLASS[a.glasses][1]}</g>${turn(front)}${arm}</g>`}
 function art(a,mode="",cc=[]){const s=SKIN[a.skin],h=HAIR[a.g][a.hair],walk=mode==="now";
 const[back,front]=mode==="work"?["",""]:BAG[a.bag][1]();
 const upper=back+`<rect x="45" y="55" width="10" height="10" fill="${s}"/>`+TOP[a.top][1](s)+face(a,mode==="soon")+h[2]+GLASS[a.glasses][1]+front;
 const legs=BOTTOM[a.bottom][1](s)+SHOES[a.shoes][1]();
-if(walk)return walkLegs(a,s)+`<g class="bob">${pole(a.bag,cc[0])}${h[1]}${upper}</g>`;
+if(walk)return side(a,h,cc[0]);
 if(mode==="soon")return`<g class="hop">${h[1]}${legs}${upper}`+p("M24 70L50 76L76 70V96L50 102L24 96Z","#0f766e")+p("M27 73L50 79V98L27 93ZM73 73L50 79V98L73 93Z","#fefce8")+tx(38,90,"✈",13)+line("M55 83L68 80M55 88L68 85","#94a3b8",1.5)+c(25,91,5,s)+c(75,91,5,s)+"</g>"+c(92,52,2.5,"#fff")+c(100,44,4,"#fff")+`<ellipse cx="124" cy="24" rx="25" ry="21" fill="#fff" stroke="#38bdf8" stroke-width="1.5"/>`+tx(124,cc.length>1?29:33,cc.slice(0,2).map(flag).join(""),cc.length>1?16:25)+tx(8,20,"✨",14,"tw")+tx(92,108,"✨",14,"tw");
 if(mode==="work")return h[1]+legs+upper+rc(2,100,96,8,3,"#92400e")+line("M9 108V152M91 108V152","#78350f",5)+rc(29,78,42,23,3,"#475569")+c(50,89,3.5,"#cbd5e1")+rc(25,99,50,3,1,"#94a3b8")+rc(79,88,11,12,2,"#f8fafc")+line("M90 91Q96 94 90 97","#f8fafc",2)+tx(85,84,"♨",9,"tw");
 return h[1]+legs+upper}
