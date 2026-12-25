@@ -10271,10 +10271,10 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.05B</div><style>
-#me{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
-#me svg{height:92px;width:auto;display:block}
-#me b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.05C</div><style>
+#avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;border-radius:18px;border:1px solid #38bdf866;background:linear-gradient(#bae6fd,#e0f2fe);color:#0b1426;font:800 12px sans-serif;cursor:pointer}
+#avme svg{height:92px;width:auto;display:block}
+#avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #inst{right:auto!important;left:16px!important;top:calc(140px + env(safe-area-inset-top))!important}
 .sw,.am{animation:.7s ease-in-out infinite alternate}
 .sw{transform-origin:62px 106px}.sw1{transform:rotate(22deg);animation-name:sw1}.sw2{transform:rotate(-22deg);animation-name:sw2}
@@ -10287,7 +10287,7 @@ h.hidden=false}})()</script>
 @media (prefers-reduced-motion:reduce){.sw,.am,.bob,.hop,.nod,.tw,.wave{animation:none}}
 #av{position:fixed;inset:0;z-index:3200;background:#050b16f7;color:#e2f2ff;font:700 13px sans-serif;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
 #av[hidden]{display:none}html.iosapp #av{bottom:auto;height:100vh}
-body:has(#view.on) #me{display:none}
+body:has(#view.on) #avme{display:none}
 #avst{font:600 11px sans-serif;color:#93c5fd;margin-bottom:8px}#avtop{display:flex;gap:12px;align-items:center}
 #avtop>svg{width:104px;height:166px;flex:none;border-radius:18px;background:linear-gradient(#bae6fd,#e0f2fe)}
 #avtop>div{flex:1;min-width:0}
@@ -10301,7 +10301,7 @@ body:has(#view.on) #me{display:none}
 #av #avrows button{padding:4px;background:#dbeafe;border-width:3px}#avrows svg{display:block;width:100%;height:48px}
 #avbtn{display:flex;gap:8px}#av #avx{padding:14px 22px}#av #avsave{flex:1;background:linear-gradient(90deg,#34d399,#38bdf8);color:#041c14;font-weight:800;padding:14px}
 </style>
-<button type="button" id="me" aria-label="내 프로필"></button>
+<button type="button" id="avme" aria-label="내 프로필"></button>
 <div id="av" hidden role="dialog" aria-label="내 프로필">
 <div id="avst"></div>
 <div id="avtop"><svg viewBox="14 0 92 196"></svg><div>플래너 속 내 이름<input id="avreal" maxlength="20" placeholder="예: 홍길동" list="avnames" autocomplete="off"><datalist id="avnames"></datalist>표시할 이름<input id="avname" maxlength="12" placeholder="예: Mike" autocomplete="off"><div id="avg"><button type="button" data-g="m">남</button><button type="button" data-g="f">여</button></div></div></div>
@@ -10435,13 +10435,13 @@ const svg=(a,box)=>`<svg viewBox="${box}">${art(a)}</svg>`,HEAD="31 3 58 58";
 const ROWS=[["hair","헤어스타일",a=>HAIR[a.g],HEAD],["glasses","안경",()=>GLASS,HEAD],["skin","피부색",()=>SKIN.map((x,i)=>["피부색 "+(i+1)]),HEAD],["top","상의",()=>TOPS,"30 50 60 64"],["bottom","하의",()=>BOTS,"28 98 64 94"],["shoes","신발",()=>SHOES,"36 160 48 33"],["bag","가방",()=>BAGS,"28 54 66 76"]];
 const LABEL={now:"여행 중",soon:"여행 준비 중",work:"근무 중"};
 let drawn="",fail="";
-function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},key=JSON.stringify([m,me]);if(key===drawn)return;try{$("me").innerHTML=`<svg viewBox="${BOX[m.mode]}">${art(me,m.mode,m.cc)}</svg><b></b>`;$("me").querySelector("b").textContent=me.name||"내 이름";$("me").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
+function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},key=JSON.stringify([m,me]);if(key===drawn)return;try{$("avme").innerHTML=`<svg viewBox="${BOX[m.mode]}">${art(me,m.mode,m.cc)}</svg><b></b>`;$("avme").querySelector("b").textContent=me.name||"내 이름";$("avme").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
 window.avatarRefresh=chip;
 // keep the pose in step with the trip list even if a refresh was missed
 const check=()=>{window.remood&&window.remood();chip()};setInterval(()=>{if(!document.hidden)check()},2000);addEventListener("focus",check);
 function paint(){const y=$("avrows").scrollTop;$("avtop").querySelector("svg").innerHTML=art(draft);const m=window.__MOOD__||{mode:"work"};$("avst").textContent=`지금 모습: ${LABEL[m.mode]} · 이 폰에 등록된 여행 ${window.__COUNT__||0}개`+(m.mode==="work"?" (진행 중이거나 7일 안에 떠나는 여행이 없어요)":"")+(fail?" · 오류: "+fail:"");document.querySelectorAll("#avg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===draft.g));
 $("avrows").innerHTML=ROWS.map(([k,label,list,box])=>`<p>${label}</p><div>${list(draft).map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-label="${o[0]}" aria-pressed="${draft[k]===i}">${svg({...draft,[k]:i},box)}</button>`).join("")}</div>`).join("");$("avrows").scrollTop=y}
-$("me").onclick=()=>{draft={...me};$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;paint()};
+$("avme").onclick=()=>{draft={...me};$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;paint()};
 $("avg").onclick=e=>{const g=e.target.dataset.g;if(g){draft.g=g;paint()}};
 $("avrows").onclick=e=>{const b=e.target.closest("button");if(b){draft[b.dataset.k]=+b.dataset.i;paint()}};
 $("avsave").onclick=()=>{me={...draft,name:$("avname").value.trim(),real:$("avreal").value.trim()};try{localStorage.setItem("profile",JSON.stringify(me))}catch(_){}chip();$("av").hidden=true;window.rerender&&window.rerender()};
