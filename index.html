@@ -10138,6 +10138,14 @@ const all=()=>new Promise(res=>{if(!db)return res(Object.values(mem));const r=st
 const put=t=>new Promise((res,rej)=>{if(!db){mem[t.title]=t;return res()}const r=store("readwrite").put(t);r.onsuccess=()=>res();r.onerror=()=>rej()});
 const del=k=>new Promise(res=>{if(!db){delete mem[k];return res()}store("readwrite").delete(k).onsuccess=()=>res()});
 // places written in the trip file (lat/lng pairs); the departure airport is left out
+function data(t){try{const m=t.html.match(/<script[^>]*id="trip-data"[^>]*>([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):{}}catch(_){return{}}}
+// one card per trip: the library (web) copy wins, otherwise the newest file
+function info(t){const d=data(t);return{key:d.id?String(d.id).replace(/-share$/,""):t.title.replace(/\s*·\s*공유$/,""),asOf:String(d.asOf||"")}}
+function newer(a,b){const n=s=>{const m=s.match(/(\d+)\/(\d+)/);return m?(m[1]-1)*31+ +m[2]:null},x=n(a),y=n(b);if(x===null||y===null||x===y)return 0;const d=x-y;return Math.abs(d)>186?-d:d}
+async function dedupe(){const g=new Map();for(const t of await all()){const i=info(t);if(!g.has(i.key))g.set(i.key,[]);g.get(i.key).push({t,asOf:i.asOf})}let n=0;
+for(const list of g.values()){if(list.length<2)continue;list.sort((a,b)=>!!b.t.share-!!a.t.share||newer(b.asOf,a.asOf)||b.t.added-a.t.added);const[win,...rest]=list.map(x=>x.t);
+win.photos=[...new Set(list.flatMap(x=>x.t.photos||[]))].slice(0,4);for(const r of rest){win.state=win.state||r.state;win.loc=win.loc||r.loc;if(sel===r.title)sel=win.title}
+await put(win);for(const r of rest){await del(r.title);n++}}return n}
 function meta(t){try{const m=t.html.match(/<script type="application\/json" id="album-meta">([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):null}catch(_){return null}}
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 function points(t){const mt=meta(t);if(mt&&mt.home)t.home=mt.home;t.from=(mt&&((mt.origins&&mt.origins.length)?mt.origins:(mt.home?[mt.home]:[])))||[];if(mt&&mt.places)return mt.places.map(p=>({...p,future:p.date>today()}));const out=[];const re=/\{[^{}]*?\blat:\s*(-?\d+(?:\.\d+)?),\s*lng:\s*(-?\d+(?:\.\d+)?)[^{}]*\}/g;let m;while((m=re.exec(t.html))){const lat=+m[1],lng=+m[2];if(Math.abs(lat-HOME.lat)<1&&Math.abs(lng-HOME.lng)<1)continue;const n=m[0].match(/name:\s*"([^"]+)"/);out.push({lat,lng,name:n?n[1]:""})}if(!out.length&&t.loc)out.push({...t.loc,name:""});return out}
@@ -10188,7 +10196,7 @@ $("addbtn").onclick=()=>$("pick").hidden=false;$("pickx").onclick=()=>$("pick").
 addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
 addEventListener("hashchange",()=>{const m=code(location.hash);if(m){history.replaceState(null,"",location.pathname);addByCode(m)}});
 setTimeout(async()=>{const m=code(location.hash);if(m){history.replaceState(null,"",location.pathname);await addByCode(m)}else sync()},600);
-const name=t=>t.title.replace(/\s*트립 플래너/,"");
+const name=t=>t.title.replace(/\s*트립 플래너/,"").replace(/\s*·\s*공유$/,"");
 function size(){return{W:svg.clientWidth,H:svg.clientHeight}}
 function draw(){const{W,H}=size(),u=vb.w/W,h=vb.w*H/W;svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${h}`);let o="";const hx=X(HOME.lng),hy=Y(HOME.lat),used=[];
 const order=[...trips].sort((a,b)=>(a.title===sel)-(b.title===sel)||RANK[status(a)]-RANK[status(b)]);
@@ -10206,7 +10214,7 @@ function zoom(f,cx,cy){cancelAnimationFrame(raf);const{W,H}=size();cx=cx??W/2;cy
 function focus(title){if(title===sel)return;const t=trips.find(x=>x.title===title);if(!t)return;sel=title;document.querySelectorAll(".card").forEach(c=>c.classList.toggle("on",c.dataset.t===title));if(t.pts.length)fit([t]);else draw()}
 let st;$("cards").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const box=$("cards"),mid=box.getBoundingClientRect().left+box.clientWidth/2;let best=null,m=1e9;box.querySelectorAll(".card").forEach(c=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<m){m=d;best=c}});if(best)focus(best.dataset.t)},140)},{passive:true});
 function select(title,move){sel=title;document.querySelectorAll(".card").forEach(c=>{c.classList.toggle("on",c.dataset.t===title);if(c.dataset.t===title)c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});const t=trips.find(x=>x.title===title);if(move&&t&&t.pts.length)fit([t]);else draw()}
-async function render(){const keep=sel;trips=(await all()).sort((a,b)=>b.added-a.added);trips.forEach(t=>t.pts=points(t));const box=$("cards");box.textContent="";
+async function render(){await dedupe();const keep=sel;trips=(await all()).sort((a,b)=>b.added-a.added);trips.forEach(t=>t.pts=points(t));const box=$("cards");box.textContent="";
 $("count").textContent=trips.length?`${trips.length}번의 여행 · ${trips.reduce((a,t)=>a+t.pts.length,0)}곳의 기억`:"첫 여행을 지도에 남겨 보세요";
 for(const t of trips){const c=document.createElement("div");c.className="card";c.dataset.t=t.title;c.style.setProperty("--c",COL[status(t)]);const v=document.createElement("div");v.className="cover";const imgs=t.html.match(/data:image\/jpeg;base64,[A-Za-z0-9+\/=]+/g)||[];if(imgs.length)v.style.backgroundImage=`url(${imgs[Math.min(2,imgs.length-1)]})`;
 const r=document.createElement("div"),b=document.createElement("b");b.textContent=name(t);const o=document.createElement("button");o.className="openbtn";o.textContent="열기";o.onclick=e=>{e.stopPropagation();const inj="<script>window.__ALBUM_SAVES__="+(!!db)+";window.__SAVED__="+JSON.stringify(t.state||null).replace(/</g,"\\u003c")+"<\/script><style>#btnFile{display:none!important}</style>";current=t;$("frame").srcdoc=t.html.replace("<head>",()=>"<head>"+inj);$("view").classList.add("on")};
@@ -10234,7 +10242,7 @@ watching=navigator.geolocation.watchPosition(p=>{my={lat:p.coords.latitude,lng:p
 $("zme").onclick=()=>{if(my){toMe();return}wantMe=true;$("msg").textContent="위치를 찾는 중…";locate()};
 locate();
 $("zin").onclick=()=>zoom(.6);$("zout").onclick=()=>zoom(1.6);$("zall").onclick=()=>{sel=null;document.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));fit(trips)};
-$("file").onchange=async e=>{await open;let n=0,fail=false;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state,photos:old&&old.photos});n++}catch(_){fail=true}}e.target.value="";await render();$("msg").textContent=fail?"저장 공간이 부족합니다.":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
+$("file").onchange=async e=>{await open;let n=0,fail=false,kept=0;const before=(await all()).length;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);if(old&&(old.share||newer(info({title,html}).asOf,info(old).asOf)<0)){kept++;continue}await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state,photos:old&&old.photos});n++}catch(_){fail=true}}e.target.value="";await render();const same=kept+n-((await all()).length-before);$("msg").textContent=fail?"저장 공간이 부족합니다.":same>0?"같은 여행은 하나만 남겼어요 (웹 버전 우선, 그다음 최신 파일).":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
 $("back").onclick=()=>{setTimeout(render,100);$("view").classList.remove("on");$("frame").srcdoc=""};
 addEventListener("resize",draw);open.then(render)})();
 </script><script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js");navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}</script><style>#inst{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:50;background:#fbbf24;color:#111;border:0;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px #0006}#instHelp{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0f1c38;color:#eaf2ff;border:1px solid #2b4370;border-radius:18px;padding:18px;font-size:15px;line-height:1.8}#instHelp button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:#38bdf8;font-weight:800}#inst[hidden],#instHelp[hidden]{display:none}body:has(#view.on) #inst{display:none}</style>
@@ -10251,4 +10259,4 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.1</div></body></html>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.2</div></body></html>
