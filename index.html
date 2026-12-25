@@ -10259,4 +10259,75 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.2</div></body></html>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.3</div><style>
+#me{position:fixed;z-index:1500;right:14px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid #38bdf866;background:#111b30e6;color:#e2f2ff;font:800 13px sans-serif;cursor:pointer}
+#me svg{width:34px;height:34px;border-radius:50%;background:#bae6fd}
+#me b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inst{margin-top:64px!important}
+#av{position:fixed;inset:0;z-index:3200;background:#050b16f7;color:#e2f2ff;font:700 13px sans-serif;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+#av[hidden]{display:none}html.iosapp #av{bottom:auto;height:100vh}
+body:has(#view.on) #me{display:none}
+#avtop{display:flex;gap:12px;align-items:center}
+#avtop>svg{width:104px;height:166px;flex:none;border-radius:18px;background:linear-gradient(#bae6fd,#e0f2fe)}
+#avtop>div{flex:1;min-width:0}
+#avname{box-sizing:border-box;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #38bdf880;background:#0b1426;color:#fff;font:700 16px sans-serif}
+#avg{display:flex;gap:8px;margin-top:10px}#avg button{flex:1}
+#av button{margin:0;border:2px solid transparent;border-radius:12px;background:#111b30;color:#e2f2ff;font:700 13px sans-serif;padding:10px;cursor:pointer}
+#av button[aria-pressed=true]{border-color:#fbbf24;background:#1e2a45}
+#avrows{flex:1;overflow:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+#avrows p{margin:10px 0 5px;color:#93c5fd}
+#avrows div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#av #avrows button{padding:4px;background:#dbeafe;border-width:3px}#avrows svg{display:block;width:100%;height:48px}
+#avbtn{display:flex;gap:8px}#av #avx{padding:14px 22px}#av #avsave{flex:1;background:linear-gradient(90deg,#34d399,#38bdf8);color:#041c14;font-weight:800;padding:14px}
+</style>
+<button type="button" id="me" aria-label="내 프로필"></button>
+<div id="av" hidden role="dialog" aria-label="내 프로필">
+<div id="avtop"><svg viewBox="0 0 100 160"></svg><div>내 이름<input id="avname" maxlength="12" placeholder="이름 입력" autocomplete="off"><div id="avg"><button type="button" data-g="m">남</button><button type="button" data-g="f">여</button></div></div></div>
+<div id="avrows"></div>
+<div id="avbtn"><button type="button" id="avx">닫기</button><button type="button" id="avsave">저장</button></div>
+</div>
+<script>(()=>{
+const $=i=>document.getElementById(i),SKIN=["#ffe0c7","#f2c29b","#c98d63","#8a5a3c"],H="#3b2a23";
+const DEF={name:"",g:"m",hair:0,glasses:0,skin:0,top:0,bottom:0,shoes:0};
+let me={...DEF},draft;try{me={...DEF,...JSON.parse(localStorage.getItem("profile")||"{}")}}catch(_){}
+const p=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`,c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,line=(d,s,w=2)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+const HAIR={m:[["짧은 머리","",p("M28 36Q26 14 50 14Q74 14 72 36Q66 24 50 25Q34 24 28 36Z",H)],
+["가르마","",p("M27 40Q23 12 50 13Q78 12 73 40Q71 27 62 22Q50 33 27 40Z",H)+line("M62 22Q60 17 55 14","#7c5a45",1.5)],
+["곱슬","",[[31,30],[34,21],[42,16],[51,14],[60,17],[67,22],[70,31],[46,21],[57,23]].map(a=>c(a[0],a[1],7,H)).join("")],
+["스포츠","",p("M29 33Q29 16 50 16Q71 16 71 33Q62 23 50 23Q38 23 29 33Z",H,'opacity=".75"')]],
+f:[["단발",p("M26 36Q24 12 50 12Q76 12 74 36L76 60Q66 66 62 58L38 58Q34 66 24 60Z",H),p("M28 36Q30 16 50 17Q70 16 72 36Q58 34 50 22Q44 34 28 36Z",H)],
+["긴 생머리",p("M26 36Q24 11 50 11Q76 11 74 36L80 94Q66 98 62 86L38 86Q34 98 20 94Z",H),p("M28 38Q30 16 50 17Q70 16 72 38Q62 24 50 22Q38 24 28 38Z",H)],
+["포니테일",p("M66 20Q90 22 84 56Q82 70 72 74Q80 52 66 38Z",H),p("M28 37Q26 13 50 13Q74 13 72 37Q64 24 50 24Q36 24 28 37Z",H)+c(70,24,4,"#f472b6")],
+["똥머리",c(50,11,10,H),p("M28 37Q26 15 50 15Q74 15 72 37Q64 25 50 25Q36 25 28 37Z",H)+line("M42 16Q50 21 58 16","#f472b6",2.5)]]};
+const lens=(f,s)=>`<g fill="${f}" stroke="${s}" stroke-width="2">`;
+const GLASS=[["없음",""],["둥근테",lens("none","#8b5e34")+'<circle cx="41" cy="40" r="7"/><circle cx="59" cy="40" r="7"/></g>'+line("M48 39Q50 37 52 39","#8b5e34")],
+["뿔테",lens("none","#111827")+'<rect x="33" y="34" width="15" height="11" rx="2"/><rect x="52" y="34" width="15" height="11" rx="2"/></g>'+line("M48 38H52","#111827")],
+["반무테",line("M33 36H48M52 36H67M48 37H52","#475569",3)+line("M34 37Q35 46 41 46Q47 46 47 37M53 37Q54 46 59 46Q65 46 66 37","#94a3b8",1)],
+["선글라스",p("M32 35H48Q47 47 40 46Q33 46 32 35ZM52 35H68Q67 46 60 46Q53 47 52 35Z","#0f172a")+line("M47 37H53","#0f172a")]];
+const arms=(col,len,s)=>line(`M35 68L26 ${len}`,col,9)+line(`M65 68L74 ${len}`,col,9)+c(25,101,4.5,s)+c(75,101,4.5,s),skinArms=s=>line("M35 68L26 100",s,8)+line("M65 68L74 100",s,8);
+const body=col=>p("M34 63Q50 58 66 63L68 106H32Z",col);
+const TOP=[["반팔티",s=>skinArms(s)+line("M35 68L31 80","#ef4444",10)+line("M65 68L69 80","#ef4444",10)+body("#ef4444")+line("M43 62Q50 69 57 62","#fff",2)],
+["후드",s=>arms("#64748b",98,s)+body("#64748b")+p("M37 63Q50 78 63 63Q50 57 37 63Z","#475569")+line("M46 70V80M54 70V80","#fff",1.5)+p("M40 90H60L63 102H37Z","#475569")],
+["셔츠",s=>arms("#f8fafc",98,s)+body("#f8fafc")+p("M43 61L50 70L57 61L60 68L52 72H48L40 68Z","#cbd5e1")+line("M50 72V104","#94a3b8",1.5)+c(50,80,1.3,"#475569")+c(50,90,1.3,"#475569")],
+["패딩",s=>arms("#1d4ed8",98,s)+p("M32 63Q50 56 68 63L71 107H29Z","#1d4ed8")+line("M33 76H67M31 89H69M31 100H69","#60a5fa",2)+line("M50 62V106","#e2e8f0",2)]];
+const legs=(col,y)=>p(`M33 104H67L65 ${y}H53L50 116L47 ${y}H35Z`,col),bare=s=>line("M42 108V144",s,10)+line("M58 108V144",s,10);
+const BOTTOM=[["청바지",s=>legs("#3b82f6",143)+line("M38 108V141M62 108V141","#93c5fd",1)],["슬랙스",s=>legs("#1f2937",143)],["반바지",s=>bare(s)+legs("#a16207",124)],["치마",s=>bare(s)+p("M34 104H66L73 128H27Z","#db2777")+line("M42 108L39 126M50 108V126M58 108L61 126","#f9a8d4",1)]];
+const shoe=f=>f(33)+f(53);
+const SHOES=[["운동화",()=>shoe(x=>p(`M${x+3} 141H${x+13}Q${x+18} 146 ${x+17} 151H${x}Q${x} 144 ${x+3} 141Z`,"#f8fafc")+line(`M${x+1} 150H${x+16}`,"#ef4444",2.5))],
+["부츠",()=>shoe(x=>p(`M${x+3} 133H${x+14}V143Q${x+19} 145 ${x+18} 152H${x+1}Z`,"#92400e")+line(`M${x+3} 135H${x+14}`,"#fde68a",2.5))],
+["구두",()=>shoe(x=>p(`M${x+4} 142H${x+13}Q${x+19} 147 ${x+17} 151H${x+1}Q${x} 144 ${x+4} 142Z`,"#111827")+line(`M${x+7} 144H${x+12}`,"#94a3b8",1.5))],
+["슬리퍼",()=>shoe(x=>line(`M${x+1} 150H${x+17}`,"#22c55e",5)+line(`M${x+5} 148Q${x+9} 141 ${x+13} 148`,"#15803d",3))]];
+function art(a){const s=SKIN[a.skin],h=HAIR[a.g][a.hair];return h[1]+BOTTOM[a.bottom][1](s)+SHOES[a.shoes][1]()+`<rect x="45" y="55" width="10" height="10" fill="${s}"/>`+TOP[a.top][1](s)+c(29,41,4,s)+c(71,41,4,s)+c(50,38,22,s)+c(41,40,2.4,"#1f2937")+c(59,40,2.4,"#1f2937")+(a.g==="f"?line("M37 37L39 38M63 37L61 38","#1f2937",1.3):"")+c(36,47,3.5,"#fb718566")+c(64,47,3.5,"#fb718566")+line("M44 50Q50 55 56 50","#9f1239",1.8)+h[2]+GLASS[a.glasses][1]}
+const svg=(a,box)=>`<svg viewBox="${box}">${art(a)}</svg>`,HEAD="18 6 64 64";
+const ROWS=[["hair","헤어스타일",a=>HAIR[a.g],HEAD],["glasses","안경",()=>GLASS,HEAD],["skin","피부색",()=>SKIN.map((x,i)=>["피부색 "+(i+1)]),HEAD],["top","상의",()=>TOP,"18 54 64 56"],["bottom","하의",()=>BOTTOM,"22 100 56 50"],["shoes","신발",()=>SHOES,"30 126 40 30"]];
+function chip(){$("me").innerHTML=svg(me,HEAD)+"<b></b>";$("me").querySelector("b").textContent=me.name||"내 이름"}
+function paint(){const y=$("avrows").scrollTop;$("avtop").querySelector("svg").innerHTML=art(draft);document.querySelectorAll("#avg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===draft.g));
+$("avrows").innerHTML=ROWS.map(([k,label,list,box])=>`<p>${label}</p><div>${list(draft).map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-label="${o[0]}" aria-pressed="${draft[k]===i}">${svg({...draft,[k]:i},box)}</button>`).join("")}</div>`).join("");$("avrows").scrollTop=y}
+$("me").onclick=()=>{draft={...me};$("avname").value=me.name;$("av").hidden=false;paint()};
+$("avg").onclick=e=>{const g=e.target.dataset.g;if(g){draft.g=g;paint()}};
+$("avrows").onclick=e=>{const b=e.target.closest("button");if(b){draft[b.dataset.k]=+b.dataset.i;paint()}};
+$("avsave").onclick=()=>{me={...draft,name:$("avname").value.trim()};try{localStorage.setItem("profile",JSON.stringify(me))}catch(_){}chip();$("av").hidden=true};
+$("avx").onclick=()=>$("av").hidden=true;
+chip();
+})()</script>
+</body></html>
