@@ -10294,7 +10294,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.29A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.30A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme svg{height:98px;width:auto;display:block}#avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #avme svg,#avtop>svg,#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
@@ -10393,12 +10393,19 @@ if(m&&c.skin!==1){const im=await load(m[2]),t=document.createElement("canvas");t
 return cv.toDataURL("image/png")}
 /* returns the picture if ready, otherwise starts it and redraws later */
 function pictureOf(c){const k=keyOf(c);if(CACHE[k])return CACHE[k];if(!WAIT[k])WAIT[k]=compose(c).then(u=>{CACHE[k]=u;redraw()}).catch(e=>{fail=String(e&&e.message||e)});return""}
+const WALK={},WW={};
+async function walkCompose(c,u){const f=c.g==="f",cut=f?925:740,cv=()=>{const v=document.createElement("canvas");v.width=252;v.height=660;return v},S=252/420,H=660;
+const full=await load(u),bare=await load(await compose({...c,bag:0})),Y=Math.round(cut*S),part=(x,w)=>{const v=cv();v.getContext("2d").drawImage(bare,x,Y-24,w,H-Y+24,x,Y-24,w,H-Y+24);return v.toDataURL("image/png")};
+const body=cv(),b=body.getContext("2d");b.drawImage(full,0,0,252,Y,0,0,252,Y);
+const bag=!f&&LAY.m.bag[c.bag];if(bag)b.drawImage(await load(bag[2]),bag[0],bag[1]);
+return{body:body.toDataURL("image/png"),l:part(0,126),r:part(126,126)}}
+function walkOf(c,u){const k=keyOf(c);if(WALK[k])return WALK[k];if(!WW[k])WW[k]=walkCompose(c,u).then(v=>{WALK[k]=v;drawn="";redraw()}).catch(e=>{fail=String(e&&e.message||e)});return null}
 const whole=(u,extra="")=>`<image href="${u}" width="420" height="1100"${extra}/>`;
 const CBOX=g=>g==="f"?"30 0 400 1080":"30 0 400 1012";
 let uid=0;
 function custom(c,mode="",cc=[]){const u=pictureOf(c);if(!u)return"";const f=c.g==="f",floor=f?1040:1000,sh=shadow(210,floor,115);
 if(mode==="now"){const pole=cc[0]?`<path d="M262 330L338 66" stroke="#8b929c" stroke-width="9" stroke-linecap="round"/><circle cx="338" cy="64" r="9" fill="#c9ced6"/><g class="wave" style="transform-origin:338px 110px">${txt(332,152,flag(cc[0]),104,"start")}</g>`:"";
-return sh+`<g class="stroll" style="transform-origin:210px ${floor}px">${pole}${whole(u)}</g>`}
+const v=walkOf(c,u);return sh+(v?`<g class="cfl">${whole(v.l)}</g><g class="cfr">${whole(v.r)}</g><g class="cbob">${pole}${whole(v.body)}</g>`:`<g class="cbob">${pole}${whole(u)}</g>`)}
 if(mode==="soon")return sh+`<g class="hop">${whole(u)}</g><g class="float"><g fill="#fff" stroke="#3b211c" stroke-width="5"><circle cx="300" cy="168" r="9"/><circle cx="318" cy="142" r="14"/><ellipse cx="355" cy="78" rx="66" ry="52"/></g>${txt(355,cc.length>1?96:108,cc.slice(0,2).map(flag).join(""),cc.length>1?48:80)}</g>`
 +[[78,170,"tw"],[62,300,"tw tw2"],[350,290,"tw"]].map(([x,y,k])=>`<path class="${k}" d="M${x} ${y-24}Q${x+4} ${y-4} ${x+20} ${y}Q${x+4} ${y+4} ${x} ${y+24}Q${x-4} ${y+4} ${x-20} ${y}Q${x-4} ${y-4} ${x} ${y-24}Z" fill="#ffd45e"/>`).join("");
 if(mode==="work")return `<g class="breath" style="transform-origin:210px 600px">${whole(u)}</g>`
@@ -10414,7 +10421,7 @@ const isCustom=a=>a.style==="custom";
 const COS=window.COS||{},CNAME={KR:"한국",CN:"중국",JP:"일본"},GL=["없음","둥근테","뿔테","반무테","선글라스"],CSC=1.9;
 const cg=a=>a.cg||(isCustom(a)?cfgOf(a).g:charOf(a)==="c"?"f":"m");
 const lookOf=(a,cc,i)=>({c:cc,g:cg(a),i,skin:a.cskin??cfgOf(a).skin??1,glass:a.cglass??0});
-const wears=(a,m,cc)=>{if(m!=="now"&&m!=="soon")return null;const c=cc&&cc[0],i=a.cos&&a.cos[c];return COS[c]&&i>=0?lookOf(a,c,i):null};
+const wears=(a,m,cc)=>{if(m!=="now")return null;const c=cc&&cc[0],i=a.cos&&a.cos[c];return COS[c]&&i>=0?lookOf(a,c,i):null};
 const figOf=w=>COS[w.c][w.g][w.i],ckey=w=>[w.c,w.g,w.i,w.skin,w.glass].join();
 const CC={},CW8={};
 function glasses(x,f,n){const[[ax,ay],[bx,by]]=f.e,d=bx-ax,rx=d*.34,ry=d*.29;x.lineWidth=Math.max(2,d*.085);x.strokeStyle=n===2?"#2a1712":"#3b2a26";x.lineCap="round";
@@ -10443,6 +10450,7 @@ return sh+at(u.all)}
 const boxOf=(a,m,cc)=>{const w=wears(a,m,cc);return w?cosBox(w):isCustom(a)?CBOX(cfgOf(a).g):BOX[m||"front"]};
 const artOf=(a,m,cc)=>{const w=wears(a,m,cc);return w?cosArt(w,m,cc):isCustom(a)?custom(cfgOf(a),m,cc):preset(charOf(a),m,cc)};
 let cosView=false,cosCC="CN";
+const tripCC=()=>{const m=window.__MOOD__||{};const k=m.cc&&m.cc[0];return m.mode==="now"&&COS[k]?k:null};
 const LABEL={now:"여행 중",soon:"여행 준비 중",work:"근무 중"};
 let drawn="",fail="";
 function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},w=wears(me,m.mode,m.cc),ready=w?!!CC[ckey(w)]:isCustom(me)?!!CACHE[keyOf(cfgOf(me))]:true,key=JSON.stringify([m,me,ready]);if(key===drawn)return;try{$("avme").innerHTML=`<svg viewBox="${boxOf(me,m.mode,m.cc)}">${artOf(me,m.mode,m.cc)}</svg><b></b>`;$("avme").querySelector("b").textContent=me.name||"내 이름";$("avme").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
@@ -10452,12 +10460,12 @@ let pend=0;function redraw(){if(pend)return;pend=setTimeout(()=>{pend=0;chip();i
 const check=()=>{window.remood&&window.remood();chip()};setInterval(()=>{if(!document.hidden)check()},2000);addEventListener("focus",check);
 const btn=(attr,val,on,inner)=>`<button type="button" data-${attr}="${val}" aria-pressed="${on}">${inner}</button>`;
 function paint(){const sc=$("avrows").scrollTop,tabs=$("avrows").querySelector(".tabs"),tx=tabs?tabs.scrollLeft:0,m=window.__MOOD__||{mode:"work",cc:[]},pv=$("avtop").querySelector("svg"),cc=m.cc&&m.cc.length?m.cc:["CN"],cu=isCustom(draft),c=cfgOf(draft);
-pose=m.mode;const tabs3=`<div class="seg">${btn("s","preset",!cosView&&!cu,"완성 캐릭터")}${btn("s","custom",!cosView&&cu,"직접 꾸미기")}${btn("s","cos",cosView,"전통 의상")}</div>`;
+pose=m.mode;const here=tripCC();if(here)cosCC=here;else cosView=false;const tabs3=`<div class="seg">${btn("s","preset",!cosView&&!cu,"완성 캐릭터")}${btn("s","custom",!cosView&&cu,"직접 꾸미기")}${here?btn("s","cos",cosView,flag(here)+" 현지 의상"):""}</div>`;
 if(cosView){const sel=draft.cos?.[cosCC]??-1,g=cg(draft),skin=draft.cskin??c.skin??1,gl=draft.cglass??0;
 if(sel>=0){const w=lookOf(draft,cosCC,sel);pv.setAttribute("viewBox",cosBox(w));pv.innerHTML=cosArt(w,"now",[cosCC])}else{pv.setAttribute("viewBox",boxOf(draft,pose));pv.innerHTML=artOf({...draft,cos:{}},pose,cc)}
-$("avst").textContent=`${CNAME[cosCC]} 여행 중·준비 중일 때 이 옷을 입어요`+(fail?" · 오류: "+fail:"");
+$("avst").textContent=`${CNAME[cosCC]} 여행 중이라 ${CNAME[cosCC]} 의상을 고를 수 있어요`+(fail?" · 오류: "+fail:"");
 const tile=i=>{const w=lookOf(draft,cosCC,i),u=cosPic(w),f=figOf(w);return btn("w",i,sel===i,`<svg viewBox="0 0 ${f.w} ${f.h}">${u?`<image href="${u.all}" width="${f.w}" height="${f.h}"/>`:""}</svg><span>${f.n}</span>`)};
-$("avrows").innerHTML=tabs3+`<div class="seg">${Object.keys(CNAME).map(k=>btn("k",k,cosCC===k,flag(k)+" "+CNAME[k])).join("")}</div><div class="seg">${btn("cg","m",g==="m","남자")}${btn("cg","f",g==="f","여자")}</div><div class="opts">${btn("w",-1,sel<0,"<span>안 입기</span>")}${[0,1,2,3,4,5].map(tile).join("")}</div><p>피부색</p><div>${[0,1,2,3].map(i=>btn("ck",i,skin===i,"피부 "+(i+1))).join("")}</div><p>안경</p><div class="seg">${GL.map((t,i)=>btn("cl",i,gl===i,t)).join("")}</div>`;
+$("avrows").innerHTML=tabs3+`<div class="seg">${btn("cg","m",g==="m","남자")}${btn("cg","f",g==="f","여자")}</div><div class="opts">${btn("w",-1,sel<0,"<span>안 입기</span>")}${[0,1,2,3,4,5].map(tile).join("")}</div><p>피부색</p><div>${[0,1,2,3].map(i=>btn("ck",i,skin===i,"피부 "+(i+1))).join("")}</div><p>안경</p><div class="seg">${GL.map((t,i)=>btn("cl",i,gl===i,t)).join("")}</div>`;
 $("avrows").scrollTop=sc;return}
 pv.setAttribute("viewBox",boxOf(draft,pose,cc));pv.innerHTML=artOf(draft,pose,cc);
 $("avst").textContent=`지금 모습: ${LABEL[m.mode]} (여행 일정에 따라 자동) · 등록된 여행 ${window.__COUNT__||0}개`+(fail?" · 오류: "+fail:"");
@@ -10466,9 +10474,9 @@ if(!cu)h+=`<div class="chars">${CHARS.map(([k,t])=>btn("c",k,charOf(draft)===k,`
 else{const list=OPT[c.g];if(!list.some(o=>o[1]===cat))cat=list[0][1];const[key,,names,box,range]=list.find(o=>o[1]===cat),[from,to]=range||[0,names.length],plain=key==="top"||key==="bot"||key==="shoe";
 h+=`<div class="seg">${btn("g","m",c.g==="m","남자")}${btn("g","f",c.g==="f","여자")}</div><div class="tabs">${list.map(([,t])=>btn("t",t,cat===t,t)).join("")}</div><div class="opts">${names.slice(from,to).map((t,n)=>{const i=n+from,u=pictureOf({...c,[key]:i,...(plain?{bag:0}:{})});return btn("o",i,c[key]===i,`<svg viewBox="${box}">${u?whole(u):""}</svg><span>${key==="skin"?"피부 "+t:t}</span>`)}).join("")}</div>`+(c.g==="f"?"<small>여자 캐릭터는 원본 그림을 통째로 골라요. 헤어·상의·하의는 함께 섞이지 않아요.</small>":"")}
 $("avrows").innerHTML=h;$("avrows").scrollTop=sc;const t2=$("avrows").querySelector(".tabs");if(t2)t2.scrollLeft=tx}
-$("avme").onclick=()=>{draft={...me,cfg:cfgOf(me)};cosView=false;{const k=(window.__MOOD__||{}).cc?.[0];if(COS[k])cosCC=k}pose=(window.__MOOD__||{mode:"work"}).mode;$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;$("avrows").scrollTop=0;paint()};
+$("avme").onclick=()=>{draft={...me,cfg:cfgOf(me)};cosView=false;pose=(window.__MOOD__||{mode:"work"}).mode;$("avname").value=me.name;$("avreal").value=me.real;$("avnames").innerHTML=(window.__NAMES__||[]).map(n=>`<option value="${n.replace(/[&<>"]/g,"")}">`).join("");$("av").hidden=false;$("avrows").scrollTop=0;paint()};
 $("avrows").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-if(d.s){cosView=d.s==="cos";if(!cosView)draft.style=d.s}else if(d.k)cosCC=d.k;else if(d.cg)draft.cg=d.cg;else if(d.w!==undefined)draft.cos={...draft.cos,[cosCC]:+d.w};else if(d.ck!==undefined)draft.cskin=+d.ck;else if(d.cl!==undefined)draft.cglass=+d.cl;else if(d.c)draft.char=d.c;else if(d.g)draft.cfg={...cfgOf(draft),g:d.g};else if(d.t)cat=d.t;else if(d.o!==undefined)draft.cfg={...cfgOf(draft),[OPT[cfgOf(draft).g].find(o=>o[1]===cat)[0]]:+d.o};else if(d.p!==undefined)pose=d.p;paint()};
+if(d.s){cosView=d.s==="cos";if(!cosView)draft.style=d.s}else if(d.cg)draft.cg=d.cg;else if(d.w!==undefined)draft.cos={...draft.cos,[cosCC]:+d.w};else if(d.ck!==undefined)draft.cskin=+d.ck;else if(d.cl!==undefined)draft.cglass=+d.cl;else if(d.c)draft.char=d.c;else if(d.g)draft.cfg={...cfgOf(draft),g:d.g};else if(d.t)cat=d.t;else if(d.o!==undefined)draft.cfg={...cfgOf(draft),[OPT[cfgOf(draft).g].find(o=>o[1]===cat)[0]]:+d.o};else if(d.p!==undefined)pose=d.p;paint()};
 $("avsave").onclick=()=>{me={...draft,char:charOf(draft),name:$("avname").value.trim(),real:$("avreal").value.trim()};try{localStorage.setItem("profile",JSON.stringify(me))}catch(_){}drawn="";chip();$("av").hidden=true;window.rerender&&window.rerender()};
 $("avx").onclick=$("avx2").onclick=()=>$("av").hidden=true;
 chip();
