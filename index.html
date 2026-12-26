@@ -10294,9 +10294,10 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.30A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.31A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
-#avme svg{height:98px;width:auto;display:block}#avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#avme svg{height:98px;width:auto;display:block}#avme em{position:relative;margin-top:-11px;padding:3px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
+#avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #avme svg,#avtop>svg,#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
 #inst{right:auto!important;left:16px!important;top:calc(204px + env(safe-area-inset-top))!important}
 .legf{animation:legf .55s ease-in-out infinite alternate}.legb{animation:legb .55s ease-in-out infinite alternate}
@@ -10453,7 +10454,7 @@ let cosView=false,cosCC="CN";
 const tripCC=()=>{const m=window.__MOOD__||{};const k=m.cc&&m.cc[0];return m.mode==="now"&&COS[k]?k:null};
 const LABEL={now:"여행 중",soon:"여행 준비 중",work:"근무 중"};
 let drawn="",fail="";
-function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},w=wears(me,m.mode,m.cc),ready=w?!!CC[ckey(w)]:isCustom(me)?!!CACHE[keyOf(cfgOf(me))]:true,key=JSON.stringify([m,me,ready]);if(key===drawn)return;try{$("avme").innerHTML=`<svg viewBox="${boxOf(me,m.mode,m.cc)}">${artOf(me,m.mode,m.cc)}</svg><b></b>`;$("avme").querySelector("b").textContent=me.name||"내 이름";$("avme").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
+function chip(){const m=window.__MOOD__||{mode:"work",cc:[]},w=wears(me,m.mode,m.cc),ready=w?!!CC[ckey(w)]:isCustom(me)?!!CACHE[keyOf(cfgOf(me))]:true,key=JSON.stringify([m,me,ready]);if(key===drawn)return;try{$("avme").innerHTML=`<svg viewBox="${boxOf(me,m.mode,m.cc)}">${artOf(me,m.mode,m.cc)}</svg>${tripCC()?`<em>${flag(tripCC())} 의상 선택</em>`:""}<b></b>`;$("avme").querySelector("b").textContent=me.name||"내 이름";$("avme").setAttribute("aria-label",`내 프로필 · ${me.name||"이름 없음"} · ${LABEL[m.mode]}`);drawn=key;fail=""}catch(e){fail=String(e&&e.message||e)}}
 window.avatarRefresh=chip;
 let pend=0;function redraw(){if(pend)return;pend=setTimeout(()=>{pend=0;chip();if(!$("av").hidden)paint()},60)}
 // keep the pose in step with the trip list even if a refresh was missed
