@@ -10294,11 +10294,11 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.33A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.34A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
-#avme svg{height:86px;width:auto;display:block}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
+#avme>svg{height:86px;width:auto;display:block;overflow:visible}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#avme svg,#avtop>svg,#avrows svg{filter:drop-shadow(0 0 1px #dcecff)}
+#avme>svg,#avtop>svg,#avrows button>svg{filter:drop-shadow(0 0 1px #dcecff)}
 #inst{right:auto!important;left:16px!important;top:calc(204px + env(safe-area-inset-top))!important}
 .legf{animation:legf .55s ease-in-out infinite alternate}.legb{animation:legb .55s ease-in-out infinite alternate}
 @keyframes legf{to{transform:rotate(calc(var(--a) * -1))}}@keyframes legb{to{transform:rotate(var(--a))}}
@@ -10441,7 +10441,7 @@ const L=Math.max(0,Math.round(f.x-half)),R=Math.min(f.w,Math.round(f.x+half)),bo
 if(L>0)b.drawImage(a,0,cut,L,f.h-cut,0,cut,L,f.h-cut);if(R<f.w)b.drawImage(a,R,cut,f.w-R,f.h-cut,R,cut,f.w-R,f.h-cut);
 return{all,body:body.toDataURL("image/png"),l:part(L,f.x-L,cut-16,f.h-cut+16).toDataURL("image/png"),r:part(f.x,R-f.x,cut-16,f.h-cut+16).toDataURL("image/png")}}
 function cosPic(w){const k=ckey(w);if(CC[k])return CC[k];if(!CW8[k])CW8[k]=cosCompose(w).then(u=>{CC[k]=u;redraw()}).catch(e=>{fail=String(e&&e.message||e)});return null}
-const cosWidth=f=>Math.max(400,Math.ceil(2*Math.max(f.x,f.w-f.x)*(f.sc||CSC)+24));
+const cosWidth=f=>Math.min(620,Math.max(400,Math.ceil(2*Math.max(f.x,f.w-f.x)*(f.sc||CSC)+24)));
 /* one picture of a figure; with frames it plays them in place */
 const film=(f,src,x,y,w,h,play)=>f.fr?`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${f.w} ${f.h}" preserveAspectRatio="none"><image href="${src}" width="${f.w*f.fr}" height="${f.h}">${play?`<animate attributeName="x" values="${[...Array(f.fr)].map((_,i)=>-i*f.w).join(";")}" calcMode="discrete" dur="${f.dur}s" repeatCount="indefinite"/>`:""}</image></svg>`:`<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 const cosBox=w=>{const n=cosWidth(figOf(w));return`${210-n/2} 0 ${n} 1012`};
