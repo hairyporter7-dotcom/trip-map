@@ -1,13 +1,12 @@
-const V="trip-v1.0.53A",C="cos-v1",COS="./cos-index.js?v=b7a42e3d86",F=["./","./index.html","./manifest.webmanifest","./land.bin","./qr-c5749c2591.js","./av-549471b9fe.js","./manifest-en.webmanifest","./icon-192-v4.png","./icon-512-v4.png","./apple-touch-icon-v4.png"];
-// 앱 파일은 저장해 둔 것을 바로 쓰고, 새 버전은 뒤에서 받아 둔다. 여행 자료(lib)는 늘 새로 확인한다.
-const S=new Set(F.map(f=>new URL(f,self.location).pathname));
-const cos=req=>caches.open(C).then(c=>c.match(req).then(m=>m||fetch(req).then(async r=>{if(r.ok){for(const k of await c.keys())await c.delete(k);await c.put(req,r.clone())}return r}).catch(()=>c.match(req,{ignoreSearch:true}))));
-self.addEventListener("install",e=>e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))),cos(new Request(COS))]).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("trip-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.includes("/ocr/"))return;
-if(u.pathname.endsWith("/cos-index.js"))return e.respondWith(cos(e.request));
-if(u.pathname.includes("/cos/"))return e.respondWith(caches.open("fig-v1").then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}))));
-const net=()=>fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}));
-if(!S.has(u.pathname))return e.respondWith(net());
-const p=caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}));
-e.respondWith(p.then(m=>m||net()));if(e.request.mode==="navigate")e.waitUntil(p.then(m=>m&&net()))});
+const V="trip-v1.0.54A",ST="static-v1";
+// 화면(index.html)은 버전마다 한 벌만 저장한다. 그림·지도 파일은 이름에 내용 표시가 있어 한 번 받으면 계속 쓴다.
+const own=u=>u.origin===location.origin,fixed=u=>/\/(av|cos)\/|\/(land|qr)[0-9]?-[0-9a-f]+\.|-v[0-9]+\.png$/.test(u.pathname),page=u=>/\/(index\.html)?$/.test(u.pathname);
+const keep=async(name,req)=>{const c=await caches.open(name),m=await c.match(req);if(m)return m;const r=await fetch(req);if(r.ok)await c.put(req,r.clone());return r};
+self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V),r=await fetch("./",{cache:"no-cache"});if(!r.ok)throw new Error("page");await c.put("./",r);
+await Promise.all(["./manifest.webmanifest","./manifest-en.webmanifest"].map(f=>c.add(new Request(f,{cache:"no-cache"})).catch(()=>{})));await self.skipWaiting()})()));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if((k.startsWith("trip-")&&k!==V)||k==="cos-v1"||k==="fig-v1")await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||!own(u)||u.pathname.includes("/ocr/"))return;
+if(e.request.mode==="navigate"&&page(u))return e.respondWith(caches.open(V).then(c=>c.match("./")).then(m=>m||fetch(e.request)));
+if(fixed(u))return e.respondWith(keep(ST,e.request));
+if(u.pathname.endsWith(".webmanifest"))return e.respondWith(keep(V,e.request));
+e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open("lib-v1").then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
