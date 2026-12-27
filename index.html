@@ -10294,7 +10294,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.36A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.37A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme>svg{height:86px;width:auto;display:block;overflow:visible}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10433,7 +10433,7 @@ x.beginPath();x.moveTo(ax+rx,ay-1);x.quadraticCurveTo((ax+bx)/2,ay-5,bx-rx,by-1)
 async function cosCompose(w){const f=figOf(w),N=f.fr||1,cv=()=>{const c=document.createElement("canvas");c.width=f.w*N;c.height=f.h;return c},a=cv(),x=a.getContext("2d");
 x.drawImage(await load(f.i),0,0);
 if(f.s&&w.skin!==1){const k=LAY.tones[w.skin].map((v,i)=>v/LAY.tones[1][i]),t=cv(),y=t.getContext("2d");y.drawImage(await load(f.s),0,0);const d=y.getImageData(0,0,f.w*N,f.h),p=d.data;for(let i=0;i<p.length;i+=4){p[i]*=k[0];p[i+1]*=k[1];p[i+2]*=k[2]}y.putImageData(d,0,0);x.drawImage(t,0,0)}
-if(w.glass&&!f.ng)for(let i=0;i<N;i++){const[ox,oy]=f.o?f.o[i]:[0,0];x.save();x.translate(i*f.w+ox,oy);glasses(x,f,w.glass);x.restore()}
+if(w.glass&&!f.ng)for(let i=0;i<N;i++){if(f.o&&!f.o[i])continue;const[ox,oy]=f.o?f.o[i]:[0,0];x.save();x.translate(i*f.w+ox,oy);glasses(x,f,w.glass);x.restore()}
 const all=a.toDataURL("image/png");if(!f.walk)return{all};
 /* cut the feet off so that they can step; they overlap upwards and hide under the hem */
 const cut=Math.round(f.h*.905),half=f.w*0+Math.min(72,f.w/2),part=(sx,sw,sy,sh)=>{const c=cv();c.getContext("2d").drawImage(a,sx,sy,sw,sh,sx,sy,sw,sh);return c};
@@ -10467,7 +10467,7 @@ pose=m.mode;const here=tripCC();if(here)cosCC=here;else cosView=false;const tabs
 if(cosView){const g=cg(draft),si=draft.cos?.[cosCC]??-1,sel=COS[cosCC][g][si]?si:-1,skin=draft.cskin??c.skin??1,gl=draft.cglass??0;
 if(sel>=0){const w=lookOf(draft,cosCC,sel);pv.setAttribute("viewBox",cosBox(w));pv.innerHTML=cosArt(w,"now",[cosCC])}else{pv.setAttribute("viewBox",boxOf(draft,pose));pv.innerHTML=artOf({...draft,cos:{}},pose,cc)}
 $("avst").textContent=`${CNAME[cosCC]} 여행 중이라 ${CNAME[cosCC]} 의상을 고를 수 있어요`+(fail?" · 오류: "+fail:"");
-const tile=i=>{const w=lookOf(draft,cosCC,i),u=cosPic(w),f=figOf(w);return btn("w",i,sel===i,`<svg viewBox="0 0 ${f.w} ${f.h}">${u?film(f,u.all,0,0,f.w,f.h,false):""}</svg><span>${f.n}</span>`)};
+const tile=i=>{const w=lookOf(draft,cosCC,i),f=figOf(w);if(f.t)return btn("w",i,sel===i,`<svg viewBox="0 0 ${f.tw} ${f.th}"><image href="${f.t}" width="${f.tw}" height="${f.th}"/></svg><span>${f.n}</span>`);const u=cosPic(w);return btn("w",i,sel===i,`<svg viewBox="0 0 ${f.w} ${f.h}">${u?film(f,u.all,0,0,f.w,f.h,false):""}</svg><span>${f.n}</span>`)};
 $("avrows").innerHTML=tabs3+`<div class="seg">${btn("cg","m",g==="m","남자")}${btn("cg","f",g==="f","여자")}</div><div class="opts">${btn("w",-1,sel<0,"<span>안 입기</span>")}${COS[cosCC][g].map((_,i)=>tile(i)).join("")}</div><p>피부색</p><div>${[0,1,2,3].map(i=>btn("ck",i,skin===i,"피부 "+(i+1))).join("")}</div><p>안경</p><div class="seg">${GL.map((t,i)=>btn("cl",i,gl===i,t)).join("")}</div>`;
 $("avrows").scrollTop=sc;return}
 pv.setAttribute("viewBox",boxOf(draft,pose,cc));pv.innerHTML=artOf(draft,pose,cc);
