@@ -1,4 +1,4 @@
-const V="trip-v1.0.50A",C="cos-v1",COS="./cos-index.js?v=b7a42e3d86",F=["./","./index.html","./manifest.webmanifest","./manifest-en.webmanifest","./icon-192-v4.png","./icon-512-v4.png","./apple-touch-icon-v4.png"];
+const V="trip-v1.0.51A",C="cos-v1",COS="./cos-index.js?v=b7a42e3d86",F=["./","./index.html","./manifest.webmanifest","./manifest-en.webmanifest","./icon-192-v4.png","./icon-512-v4.png","./apple-touch-icon-v4.png"];
 // 앱 파일은 저장해 둔 것을 바로 쓰고, 새 버전은 뒤에서 받아 둔다. 여행 자료(lib)는 늘 새로 확인한다.
 const S=new Set(F.map(f=>new URL(f,self.location).pathname));
 const cos=req=>caches.open(C).then(c=>c.match(req).then(m=>m||fetch(req).then(async r=>{if(r.ok){for(const k of await c.keys())await c.delete(k);await c.put(req,r.clone())}return r}).catch(()=>c.match(req,{ignoreSearch:true}))));
