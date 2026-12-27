@@ -1,5 +1,12 @@
-const V="trip-v1.0.48A",F=["./","./index.html","./costumes.js","./manifest.webmanifest","./manifest-en.webmanifest","./icon-192-v4.png","./icon-512-v4.png","./apple-touch-icon-v4.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+const V="trip-v1.0.49A",C="cos-v1",COS="./costumes.js?v=0021a34edc",F=["./","./index.html","./manifest.webmanifest","./manifest-en.webmanifest","./icon-192-v4.png","./icon-512-v4.png","./apple-touch-icon-v4.png"];
+// 앱 파일은 저장해 둔 것을 바로 쓰고, 새 버전은 뒤에서 받아 둔다. 여행 자료(lib)는 늘 새로 확인한다.
+const S=new Set(F.map(f=>new URL(f,self.location).pathname));
+const cos=req=>caches.open(C).then(c=>c.match(req).then(m=>m||fetch(req).then(async r=>{if(r.ok){for(const k of await c.keys())await c.delete(k);await c.put(req,r.clone())}return r}).catch(()=>c.match(req,{ignoreSearch:true}))));
+self.addEventListener("install",e=>e.waitUntil(Promise.all([caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))),cos(new Request(COS))]).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("trip-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||u.pathname.includes("/ocr/"))return;
-e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+if(u.pathname.endsWith("/costumes.js"))return e.respondWith(cos(e.request));
+const net=()=>fetch(e.request,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}));
+if(!S.has(u.pathname))return e.respondWith(net());
+const p=caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}));
+e.respondWith(p.then(m=>m||net()));e.waitUntil(p.then(m=>m&&net()))});
