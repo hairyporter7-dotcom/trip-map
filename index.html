@@ -292,7 +292,9 @@ locate();
 $("zall").onclick=()=>{sel=null;document.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));fit(trips)};
 $("file").onchange=async e=>{await open;let n=0,fail=false,kept=0;const before=(await all()).length;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);if(old&&(old.share||newer(info({title,html}).asOf,info(old).asOf)<0)){kept++;continue}await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state,photos:old&&old.photos});n++}catch(_){fail=true}}e.target.value="";await render();const same=kept+n-((await all()).length-before);$("msg").textContent=fail?"저장 공간이 부족합니다.":same>0?"같은 여행은 하나만 남겼어요 (웹 버전 우선, 그다음 최신 파일).":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
 // 플래너를 열 때 방문 기록을 한 칸 쌓아, 폰의 뒤로가기가 홈 화면으로 돌아오게 한다
-function setFrame(page){const f=$("frame"),n=f.cloneNode();n.removeAttribute("srcdoc");if(page)n.srcdoc=page;f.replaceWith(n)}
+// 상단 바가 이미 아이폰 상태 표시줄 높이만큼 내려와 있으므로 플래너 안에서는 그 여백을 뺀다
+const INAPP="<style>.hero-copy{top:16px!important}.hero.photo .hero-copy{top:auto!important;padding-top:16px!important}.tabs{top:0!important}</style>";
+function setFrame(page){const f=$("frame"),n=f.cloneNode();n.removeAttribute("srcdoc");if(page)n.srcdoc=page.replace("</head>",()=>INAPP+"</head>");f.replaceWith(n)}
 function showTrip(page){$("fresh").hidden=true;setTimeout(sync,300);setFrame(page);$("view").classList.add("on");if(!(history.state&&history.state.trip))history.pushState({trip:1},"")}
 function hideTrip(){if(!$("view").classList.contains("on"))return;setTimeout(render,100);$("view").classList.remove("on");setFrame("")}
 addEventListener("popstate",hideTrip);
@@ -313,7 +315,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.59A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.60A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme>svg{height:86px;width:auto;display:block;overflow:visible}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
