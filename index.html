@@ -295,13 +295,7 @@ $("file").onchange=async e=>{await open;let n=0,fail=false,kept=0;const before=(
 // 상단 바가 이미 아이폰 상태 표시줄 높이만큼 내려와 있으므로 플래너 안에서는 그 여백을 뺀다
 const INAPP="<style>.hero-copy{top:16px!important}.hero.photo .hero-copy{top:auto!important;padding-top:16px!important}.tabs{top:0!important}</style>";
 function setFrame(page){const f=$("frame"),n=f.cloneNode();n.removeAttribute("srcdoc");if(page)n.srcdoc=page.replace("</head>",()=>INAPP+"</head>");f.replaceWith(n)}
-// 여행별 배너: 제목이나 지역 이름으로 고른다
-const BAN=[[/난징|남경|南京|Nanjing/i,"av/ban-6be819421c.webp"],[/모허|漠河|Mohe/i,"av/ban-5908b7af05.webp"],[/대마도|쓰시마|対馬|Tsushima/i,"av/ban-d8bbacee9e.webp"]];
-const banOf=t=>{const hit=x=>(BAN.find(b=>b[0].test(x))||[])[1];return t&&(hit(t.title)||hit(((meta(t)||{}).areas||[]).map(a=>a.n).join(" ")))||""};
-setTimeout(()=>trips.forEach(t=>{const u=banOf(t);if(u)new Image().src=u}),2500);
-// 플래너 내용이 끝나는 맨 아래에 붙인다
-function withBan(page){const u=banOf(current),e=page.lastIndexOf("</bo"+"dy>");if(!u||e<0)return page;return page.slice(0,e)+`<img id="tripban" alt="" src="${new URL(u,location.href).href}" style="display:block;width:calc(100% - 28px);max-width:692px;height:auto;aspect-ratio:5/1;margin:20px auto 0;border-radius:16px"><style>body{padding-bottom:24px!important}</style>`+page.slice(e)}
-function showTrip(page){page=withBan(page);$("fresh").hidden=true;setTimeout(sync,300);setFrame(page);$("view").classList.add("on");if(!(history.state&&history.state.trip))history.pushState({trip:1},"")}
+function showTrip(page){$("fresh").hidden=true;setTimeout(sync,300);setFrame(page);$("view").classList.add("on");if(!(history.state&&history.state.trip))history.pushState({trip:1},"")}
 function hideTrip(){if(!$("view").classList.contains("on"))return;setTimeout(render,100);$("view").classList.remove("on");setFrame("")}
 addEventListener("popstate",hideTrip);
 $("back").onclick=()=>{if(history.state&&history.state.trip)history.back();else hideTrip()};
@@ -321,7 +315,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.63A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver">V.1.0.64A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme>svg{height:86px;width:auto;display:block;overflow:visible}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
