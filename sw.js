@@ -1,4 +1,4 @@
-const V="trip-v1.0.67A",ST="static-v1";
+const V="trip-v1.0.68A",ST="static-v1";
 // 화면(index.html)은 버전마다 한 벌만 저장한다. 그림·지도 파일은 이름에 내용 표시가 있어 한 번 받으면 계속 쓴다.
 const own=u=>u.origin===location.origin,fixed=u=>/\/(av|cos)\/|\/(land|qr)[0-9]?-[0-9a-f]+\.|-v[0-9]+\.png$/.test(u.pathname),page=u=>/\/(index\.html)?$/.test(u.pathname);
 const keep=async(name,req)=>{const c=await caches.open(name),m=await c.match(req);if(m)return m;const r=await fetch(req);if(r.ok)await c.put(req,r.clone());return r};
