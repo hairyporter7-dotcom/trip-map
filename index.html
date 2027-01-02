@@ -336,16 +336,20 @@ if(last)select(last,true)};svg.addEventListener("pointerup",up);svg.addEventList
 svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.15:.87,e.clientX,e.clientY)},{passive:false});
 let my=null,watching=null,wantMe=false;
 function toMe(){const{W,H}=size(),w=Math.min(vb.w,60);animate({x:X(my.lng)-w/2,y:Y(my.lat)-w/W*H*.4,w})}
-/* 지금 이동 속도: 폰이 준 값을 쓰고, 없으면 두 지점의 거리와 시간으로 계산한다. 20초 동안 새 위치가 없으면 숨긴다 */
+/* 지금 이동 속도: 폰이 준 값을 쓰고, 없으면 두 지점의 거리와 시간으로 계산한다. 자리는 늘 보이고, 20초 동안 새 값이 없으면 – 로 둔다.
+   위치가 거칠면(기차 안) 오차보다 멀리 움직일 때까지 기준점을 그대로 두고 기다린다 */
 let fix=null,spdT;
-function speed(p){const c=p.coords,t=p.timestamp,el=document.getElementById("spd");if(!el)return;let v=Number.isFinite(c.speed)&&c.speed>=0?c.speed:null;
-if(v===null&&fix&&t-fix.t>=3000&&t-fix.t<60000){const q=Math.PI/180,a=Math.sin((c.latitude-fix.lat)*q/2)**2+Math.cos(c.latitude*q)*Math.cos(fix.lat*q)*Math.sin((c.longitude-fix.lng)*q/2)**2,d=12742000*Math.asin(Math.sqrt(a));v=d>Math.max(c.accuracy||0,fix.acc||0)?d/((t-fix.t)/1000):0}
-if(!fix||t-fix.t>=3000)fix={lat:c.latitude,lng:c.longitude,t,acc:c.accuracy};
-if(v===null)return;const k=v*3.6;el.textContent=(k<1?0:Math.round(k))+" km/h";el.hidden=false;clearTimeout(spdT);spdT=setTimeout(()=>{el.hidden=true},20000)}
+function speed(p){const c=p.coords,t=p.timestamp,el=document.getElementById("spd");if(!el)return;let v=Number.isFinite(c.speed)&&c.speed>=0?c.speed:null;const now={lat:c.latitude,lng:c.longitude,t,acc:c.accuracy||0},dt=fix?t-fix.t:0;
+if(!fix||dt<0||dt>180000)fix=now;
+else if(dt>=3000){const q=Math.PI/180,a=Math.sin((now.lat-fix.lat)*q/2)**2+Math.cos(now.lat*q)*Math.cos(fix.lat*q)*Math.sin((now.lng-fix.lng)*q/2)**2,d=12742000*Math.asin(Math.sqrt(a)),acc=Math.max(now.acc,fix.acc);
+if(d>acc){if(v===null)v=d/(dt/1000);fix=now}else if(acc<=50&&dt>=12000){if(v===null)v=0;fix=now}}
+if(v===null||v>140)return;const k=v*3.6;el.textContent=(k<1?0:Math.round(k))+" km/h";clearTimeout(spdT);spdT=setTimeout(()=>{el.textContent="– km/h"},20000)}
 function locate(){if(!navigator.geolocation){$("msg").textContent="이 브라우저는 위치를 지원하지 않아요.";return}if(watching!==null)navigator.geolocation.clearWatch(watching);
 watching=navigator.geolocation.watchPosition(p=>{speed(p);my={lat:p.coords.latitude,lng:p.coords.longitude};draw();if(wantMe){wantMe=false;$("msg").textContent="";toMe()}},e=>{if(wantMe||e.code===1){wantMe=false;$("msg").textContent=e.code===1?"위치 권한을 허용하면 내 위치가 보여요.":"지금은 위치를 잡지 못했어요."}},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})}
 $("zme").onclick=()=>{if(my){toMe();return}wantMe=true;$("msg").textContent="위치를 찾는 중…";locate()};
 locate();
+// 다른 앱에 다녀오면 폰이 위치 추적을 끊어 두기도 해서, 돌아올 때 다시 켠다
+addEventListener("visibilitychange",()=>{if(!document.hidden)locate()});addEventListener("pageshow",e=>{if(e.persisted)locate()});
 $("zall").onclick=()=>{sel=null;document.querySelectorAll(".card").forEach(c=>c.classList.remove("on"));fit(trips)};
 $("file").onchange=async e=>{await open;let n=0,fail=false,kept=0;const before=(await all()).length;for(const f of e.target.files){const html=await f.text();const m=new DOMParser().parseFromString(html,"text/html");const title=(m.title||f.name.replace(/\.html?$/i,"")).trim();try{const old=trips.find(x=>x.title===title);if(old&&(old.share||newer(info({title,html}).asOf,info(old).asOf)<0)){kept++;continue}await put({title,html,added:Date.now(),loc:old&&old.loc,state:old&&old.state,photos:old&&old.photos});n++}catch(_){fail=true}}e.target.value="";await render();const same=kept+n-((await all()).length-before);$("msg").textContent=fail?"저장 공간이 부족합니다.":same>0?"같은 여행은 하나만 남겼어요 (웹 버전 우선, 그다음 최신 파일).":n&&db?n+"개의 여행을 지도에 남겼어요.":$("msg").textContent};
 // ── 서류함 ── 플래너 안의 '서류함' 탭. 내 서류는 이 폰(trip_docs)에만, 공용 바우처는 요청함으로 보내 자료실(lib-docs)로 모두에게
@@ -431,7 +435,7 @@ t.innerHTML=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)?"<b>지금은
 ios?"<b>아이폰에서 추가하기</b><br>1. 브라우저의 <b>공유</b> 버튼(네모에 위 화살표)<br>2. <b>홈 화면에 추가</b><br>3. 오른쪽 위 <b>추가</b><br>그다음 홈 화면 아이콘으로 열어 여행을 넣어 주세요.":
 "<b>홈 화면에 추가하기</b><br>1. 브라우저 메뉴(<b>⋮</b> 또는 ≡)<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>이미 설치했다면 홈 화면 아이콘으로 열어 주세요.";
 h.hidden=false}})()</script>
-<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#spd{margin-right:9px;color:#fbbf24;font-variant-numeric:tabular-nums}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver"><span id="spd" hidden></span>V.1.0.75A</div><style>
+<style>#ver{position:fixed;z-index:1500;right:14px;top:max(8px,env(safe-area-inset-top));font:700 11px sans-serif;color:#93c5fd;letter-spacing:.5px;pointer-events:none}#spd{margin-right:9px;color:#fbbf24;font-variant-numeric:tabular-nums}#inst{margin-top:18px}body:has(#view.on) #ver{display:none}</style><div id="ver"><span id="spd">– km/h</span>V.1.0.76A</div><style>
 #avme{position:fixed;z-index:1500;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 17px);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:3px 6px;border-radius:18px;border:1px solid #2b4370;background:#0d1a33cc;color:#eaf2ff;font:800 12px sans-serif;cursor:pointer}
 #avme>svg{height:86px;width:auto;display:block;overflow:visible}#avme em{position:relative;margin-top:-12px;padding:2px 7px;border-radius:999px;background:#fbbf24;color:#1a1304;font:800 10px sans-serif;font-style:normal;white-space:nowrap;box-shadow:0 1px 4px #0008}
 #avme b{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
